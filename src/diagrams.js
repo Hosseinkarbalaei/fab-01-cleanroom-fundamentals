@@ -109,8 +109,8 @@ export function airModesLab(host,{reduced=false}={}){
  paths.forEach((d,i)=>{svg+='<path d="'+d+'" fill="none" stroke="#197f9b" stroke-width="3" marker-end="url(#arrow)"/><circle r="5" fill="#167d94"><animateMotion path="'+d+'" dur="'+(3.2+i*.25)+'s" repeatCount="indefinite"/></circle>'});
  svg+=rect(132,323,182,22,'#9bb4c0')+rect(577,293,99,50,'#9bb4c0');
  svg+=text(223,502,'توزیع عمودیِ عمده','font-size="22"')+text(657,502,'اختلاط در حجم اتاق','font-size="22"');
- host.innerHTML=S(svg)+'<div class="pills"><button class="pill" id="air-mode-toggle">'+(paused?'پخش مسیرها':'توقف مسیرها')+'</button></div><div class="lab-caption">خطوط مسیر کیفی‌اند؛ سرعت و میدان جریان محاسبه یا اندازه‌گیری نشده است.</div>';
- const el=host.querySelector('svg'),btn=host.querySelector('button');if(paused)el.pauseAnimations?.();btn.addEventListener('click',()=>{paused=!paused;paused?el.pauseAnimations?.():el.unpauseAnimations?.();btn.textContent=paused?'پخش مسیرها':'توقف مسیرها'});return ()=>{};
+ host.innerHTML=S(svg);
+ const el=host.querySelector('svg');const pause=v=>{paused=!!v;paused?el.pauseAnimations?.():el.unpauseAnimations?.()};pause(paused);host._motionController={pause,get state(){return {paused}}};return ()=>{el.pauseAnimations?.();delete host._motionController};
 }
 export function surfaceDiagram(){
  let s=rect(28,64,400,390,'#edf2f4')+rect(452,64,400,390,'#e1eeec');
