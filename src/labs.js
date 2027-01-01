@@ -1,0 +1,100 @@
+import {ISO_LIMITS_05,sampleCompare,concentration,poissonYield,filterExample,zeroCountUpper,poissonDraw,seededRandom,twoZone} from './models.mjs';
+const nf=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
+const svg=(content,w=880,h=550)=>'<svg class="viz-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+content+'</svg>';
+const t=(x,y,text,opts='')=>'<text x="'+x+'" y="'+y+'" '+opts+'>'+text+'</text>';
+const rect=(x,y,w,h,fill,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+fill+'" '+extra+'/>';
+const defs='<defs><linearGradient id="substr" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b6d1ea"/><stop offset="1" stop-color="#537b9f"/></linearGradient><linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff4c5"/><stop offset=".42" stop-color="#deb04b"/><stop offset="1" stop-color="#8b6a38"/></linearGradient><radialGradient id="dust"><stop stop-color="#f6c2ab"/><stop offset="1" stop-color="#9b422d"/></radialGradient></defs>';
+function chartGrid({width=770,height=325,x=65,y=50,maxY=100,formatY=nf,unit='',xlabels=[],axisY=[0,.25,.5,.75,1]}) {
+ let s='';
+ for(let p of axisY){const yy=y+height*(1-p);s+='<path d="M'+x+' '+yy+'h'+width+'" stroke="#ccdbe3" stroke-width="1" stroke-dasharray="4 5"/>'+t(x-11,yy+6,formatY(maxY*p),'fill="#37566a" text-anchor="end" font-size="19"');}
+ s+='<path d="M'+x+' '+y+'v'+height+'h'+width+'" fill="none" stroke="#7c99ac" stroke-width="1.4"/>';
+ xlabels.forEach(([label,p])=>{s+=t(x+p*width,y+height+27,label,'fill="#37566a" text-anchor="middle" font-size="20"')});
+ return s+t(x,y-17,unit,'font-size="20" fill="#335467"');
+}
+const button=(text,value,on=false)=>'<button class="pill '+(on?'active':'')+'" data-choice="'+value+'" aria-pressed="'+on+'">'+text+'</button>';
+const metrics=(pairs)=>'<div class="metrics">'+pairs.map(([value,label])=>'<div><b dir="ltr">'+value+'</b><small>'+label+'</small></div>').join('')+'</div>';
+function bindChoices(host,callback){host.addEventListener('click',e=>{const b=e.target.closest('button[data-choice]');if(b)callback(b.dataset.choice)})}
+export function plotIso(){
+ let s='';const W=740,H=365,X=90,Y=46,lo=1,hi=8;
+ for(let j=1;j<=8;j++){let yy=Y+H*(hi-j)/(hi-lo);s+='<path d="M'+X+' '+yy+'h'+W+'" stroke="#ccdbe3" stroke-width="1" stroke-dasharray="4 5"/>'+t(X-10,yy+6,'10'+['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸'][j],'fill="#37566a" text-anchor="end" font-size="19"')}
+ let keys=Object.keys(ISO_LIMITS_05);
+ for(let i=0;i<keys.length;i++){let cl=keys[i],v=ISO_LIMITS_05[cl],xx=X+(i+.5)*W/keys.length,yy=Y+H*(hi-Math.log10(v))/(hi-lo);
+ s+=rect(xx-35,yy,70,Y+H-yy,cl==='5'?'#0f8178':cl==='7'?'#ba7538':['#77aab8','#8bb9c8','#0f8178','#6998bd','#ba7538','#977ab8','#685399'][i],'data-bar-motion style="--bar-delay:'+i*55+'ms"')+t(xx,yy-12,nf(v),'font-size="23" font-weight="700" text-anchor="middle" fill="#31576c"')+t(xx,Y+H+28,'ISO '+cl,'font-size="20" text-anchor="middle" fill="#31576c"') }
+ return svg(s+rect(490,448,342,48,'#f5e2cc')+t(661,479,'ISO 7 / ISO 5 = 100×','fill="#87491f" font-size="21" font-weight="700" text-anchor="middle"')+t(90,25,'Particles ≥ 0.5 µm per m³','fill="#31576c" font-size="22" font-weight="700"')+t(90,490,'Log scale • selected classes','fill="#607b89" font-size="17"'),880,530)
+}
+function plotSample(q,count,liters,iso){
+ const X=77,W=730,max=Math.max(q.limit*1.32,q.concentration*1.18,1),px=x=>X+W*x/max,color=q.below?'#087c81':'#b4573f';
+ const gaugeY=282,gaugeH=52,limX=px(q.limit),valX=px(q.concentration);
+ let g='<defs><linearGradient id="sampleFill"><stop stop-color="#c8e7e2"/><stop offset="1" stop-color="#8cc8c7"/></linearGradient><linearGradient id="sampleBlue"><stop stop-color="#2c8097"/><stop offset="1" stop-color="#69b9c2"/></linearGradient></defs>';
+ g+=rect(18,18,844,452,'#f5fcfa','stroke="#9fc8ca" stroke-width="2"');
+ g+=t(440,65,'غلظت از تقسیم شمارش بر حجم به دست می‌آید','font-size="29" font-weight="750" text-anchor="middle" fill="#204759"');
+ // Show normalized symbolic sample-volume block and ratio visualization; no implied absolute geometry or count.
+ g+='<path d="M100 134l78-38h198l-78 38Z" fill="#c8e7e2" stroke="#5697a5" stroke-width="2"/><path d="M298 134l78-38v95l-78 33Z" fill="#91c3d2" stroke="#5697a5" stroke-width="2"/>'+rect(100,134,198,90,'url(#sampleFill)','stroke="#428594" stroke-width="2"');
+ for(let j=0;j<Math.min(16,Math.max(0,Math.round(Math.sqrt(count))));j++){let x=119+(j*37)%162,y=148+(j*29)%61;g+='<circle cx="'+x+'" cy="'+y+'" r="'+(3+j%2)+'" fill="#b56a37"/>'}
+ g+=t(198,172,nf(liters)+' L','font-size="36" font-weight="800" text-anchor="middle" fill="#17495a"')+t(198,206,'حجم نمونه؛ شکل نمادین','font-size="18" text-anchor="middle" fill="#345d68"');
+ g+=t(595,127,nf(count),'font-size="42" font-weight="800" text-anchor="middle" fill="#a25c28"')+t(595,160,'شمارش مشاهده‌شده','font-size="24" font-weight="650" text-anchor="middle" fill="#3b6473"')+t(595,216,'C = n / V','font-size="29" font-weight="700" text-anchor="middle" fill="#214758"');
+ g+=rect(X,gaugeY,W,gaugeH,'#d7e6ea')+rect(X,gaugeY,Math.max(1,limX-X),gaugeH,'#c0e3d8')+rect(limX,gaugeY,Math.max(1,X+W-limX),gaugeH,'#f4d9cd');
+ g+=rect(X,gaugeY+9,Math.max(1,valX-X),gaugeH-18,color,'data-gauge-motion');
+ g+='<path d="M'+limX+' '+(gaugeY-31)+'v'+(gaugeH+56)+'" stroke="#80511f" stroke-width="4" stroke-dasharray="9 6"/><path d="M'+valX+' '+(gaugeY-10)+'l-8-11h16Z" fill="'+color+'"/>';
+ g+=t(X,gaugeY+85,'0','font-size="20" font-weight="700" fill="#345b6d"')+t(X+W,gaugeY+85,nf(max),'font-size="20" font-weight="700" text-anchor="end" fill="#345b6d"');
+ g+=t(440,252,'حد آستانه ISO '+iso+' = '+nf(q.limit),'font-size="24" font-weight="700" text-anchor="middle" fill="#8b521f"');
+ g+=rect(70,391,740,49,q.below?'#dcefe6':'#f4dcd4')+t(320,424,(q.ratio*100).toFixed(1)+'%','font-size="27" font-weight="800" text-anchor="middle" direction="ltr" fill="'+color+'"')+t(540,424,'نسبت نمونه به حد انتخابی','font-size="25" font-weight="800" text-anchor="middle" fill="'+color+'"');
+ return svg(g,880,484);
+}
+export function isoLab(host){let iso=5,count=35,liters=10,mode='sample',batch=0;
+ function render(){host.innerHTML='<div class="lab-header"><span>نمونهٔ آموزشی · ذرات <bdi dir="ltr">≥ 0.5 µm</bdi></span><span dir="ltr">ISO / Poisson</span></div><div class="pills"><button data-mode="sample" class="pill '+(mode==='sample'?'active':'')+'">مقایسهٔ نمونه</button><button data-mode="uncertain" class="pill '+(mode==='uncertain'?'active':'')+'">عدم قطعیت شمارش</button></div>'+
+ (mode==='sample'?'<div class="iso-chart sample-chart"></div><div class="iso-controls"><div class="pills">'+[4,5,6,7].map(x=>button('ISO '+x,x,x===iso)).join('')+'</div><label>شمارش ذره<input type="number" min="0" max="100000000" value="'+count+'" id="count" step="1" aria-label="شمارش ذرات"></label><label>حجم (L)<input type="number" min="0.1" max="100000" step="0.1" value="'+liters+'" id="vol" aria-label="حجم نمونه بر حسب لیتر"></label></div><div id="iso-result"></div>':
+ '<div class="sampling-lab"><div class="sampling-head"><strong>اگر شمارنده صفر ببیند، واقعاً هوا بدون ذره است؟</strong><small>شمارش مستقل · غلظت ثابت فرضی 3000 /m³ · شمارندهٔ ایده‌آل</small></div><div class="pills">'+[1,10,100].map(n=>'<button class="pill '+(liters===n?'active':'')+'" data-volume="'+n+'">'+n+' L</button>').join('')+'<button class="pill" data-repeat>۱۲ نمونهٔ تازه</button></div><div id="sample-bars"></div><div id="sample-uncertainty"></div><div class="lab-caption">حد یک‌طرفه ۹۵٪ در صورت n=0؛ نه گواهی طبقه‌بندی ISO.</div></div>');
+ host.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='uncertain'&&![1,10,100].includes(liters))liters=10;render()});
+ if(mode==='sample'){function draw(){let q;try{if(!Number.isInteger(count)||count<0||count>100000000||liters<.1||liters>100000)throw new RangeError('invalid sample');q=sampleCompare(count,liters,iso)}catch{host.querySelector('.sample-chart').innerHTML='<div class="sample-invalid" role="status">حجم مثبت و تعداد شمارش صحیح و معتبر وارد کنید.</div>';host.querySelector('#iso-result').textContent='ورودی معتبر لازم است.';return}host.querySelector('.sample-chart').innerHTML=plotSample(q,count,liters,iso);host.dataset.sampleState=JSON.stringify({iso,count,liters,...q});host.querySelector('#iso-result').innerHTML=metrics([[nf(q.concentration),'غلظت محاسبه‌شده / m³'],[nf(q.limit),'حد کلاس در 0.5 µm'],[q.below?'≤ حد':'> حد','مقایسهٔ همین نمونه']])}
+ host.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{iso=+b.dataset.choice;render()});host.querySelector('#count').oninput=e=>{count=e.target.valueAsNumber;draw()};host.querySelector('#vol').oninput=e=>{liters=e.target.valueAsNumber;draw()};draw();}
+ else{let rng=seededRandom(987+batch),vals=Array.from({length:12},()=>poissonDraw(3*liters,rng)),mx=Math.max(...vals,1);let g='<line x1="45" y1="169" x2="835" y2="169" stroke="#8ca8b3" stroke-width="2"/>';vals.forEach((v,i)=>{let h=125*v/mx,x=50+65*i;g+=rect(x,169-h,45,Math.max(2,h),v===0?'#c38745':'#3a8d9c','data-bar-motion style="--bar-delay:'+i*35+'ms"')+t(x+22,Math.max(15,159-h),v,'font-size="18" text-anchor="middle" fill="#284751"')+t(x+22,192,i+1,'font-size="14" text-anchor="middle" fill="#617d85"')});host.querySelector('#sample-bars').innerHTML=svg(g,880,210);host.querySelector('#sample-uncertainty').innerHTML=metrics([[nf(zeroCountUpper(liters)),'حد بالای ۹۵٪ صفر / m³'],[vals.filter(n=>n===0).length+' / 12','نمونه بدون شمارش'],[(vals.reduce((a,b)=>a+b,0)*1000/(12*liters)).toFixed(0),'میانگین نمونه‌ها / m³']]);host.querySelectorAll('[data-volume]').forEach(b=>b.onclick=()=>{liters=+b.dataset.volume;render()});host.querySelector('[data-repeat]').onclick=()=>{batch++;render()};}
+ }render();return ()=>{}}
+
+function curvePlot(vals,limit,unit='particles/m³'){
+ const X=78,Y=38,W=730,H=295,max=Math.ceil(Math.max(...vals,limit)/10000)*10000||10000;let s=chartGrid({width:W,height:H,x:X,y:Y,maxY:max,unit,xlabels:[[0,0],[2,.2],[4,.4],[6,.6],[8,.8],[10,1]]});
+ const y=n=>Y+H*(1-n/max);let path=vals.map((v,i)=>(i?'L':'M')+(X+W*i/(vals.length-1))+' '+y(v)).join(' ');
+ s+='<path d="'+path+' L '+(X+W)+' '+(Y+H)+' L '+X+' '+(Y+H)+' Z" fill="#d8edf1"/><path d="'+path+'" fill="none" stroke="#006f91" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+ s+='<path d="M '+X+' '+y(limit)+' H '+(X+W)+'" stroke="#c77a3a" stroke-width="2.5" stroke-dasharray="8 6"/>'+t(X+W-4,y(limit)-8,'ISO 5 limit at 0.5 µm','font-size="14" text-anchor="end" fill="#a45d27"');
+ s+=t(X+W,Y+H+50,'time (min)','font-size="16" text-anchor="end" fill="#496777"');return svg(s,870,405)
+}
+export function recoveryLab(host){
+ let speed=1,source=120000,door=true;host.innerHTML='<div class="lab-header"><span>دو ناحیه · اتاق فرایند و فضای مجاور</span><span dir="ltr">Two-zone model</span></div><div id="recovery-plot"></div><div class="range-row"><label>سرعت نسبی فن <output dir="ltr" id="achv"></output><input id="ach" type="range" min="40" max="120" step="5" value="100"></label><label>منبع ذره در فرایند (فرض / min) <output dir="ltr" id="sv"></output><input id="source" type="range" min="0" max="300000" step="10000" value="120000"></label></div><div class="pills"><button id="door-pulse" class="pill active" aria-pressed="true">بازشدن مرز در دقیقه ۲–۳</button><span class="model-key"><i></i> فرایند <i></i> مجاور</span></div><div id="recovery-metrics"></div><div class="lab-caption">اختلاط کامل، حجم‌های 100 و 60 m³، دبی مبنا 100/40 m³/min، تبادل 3، درگاه +24 m³/min؛ فرض آموزشی، نه CFD یا طرح تهویه.</div>';
+ function draw(){const q=twoZone({speed,sourceA:source,doorExchange:door?24:0}),X=76,Y=28,W=738,H=220,peak=Math.ceil(Math.max(3520,...q.rows.map(r=>Math.max(r.a,r.b)))/10000)*10000;let s=chartGrid({width:W,height:H,x:X,y:Y,maxY:peak,unit:'particles/m³',xlabels:[[0,0],[2,.2],[4,.4],[6,.6],[8,.8],[10,1]]}),y=v=>Y+H*(1-v/peak),x=v=>X+W*v/10;
+ if(door)s+='<rect x="'+x(2)+'" y="'+Y+'" width="'+(x(3)-x(2))+'" height="'+H+'" fill="#edb36b" opacity=".18"/>';
+ for(const [k,color]of [['a','#087f91'],['b','#7e6ab1']])s+='<path d="'+q.rows.map((r,i)=>(i?'L':'M')+x(r.t)+' '+y(r[k])).join(' ')+'" stroke="'+color+'" stroke-width="4" fill="none" stroke-linejoin="round" pathLength="1" data-line-motion/>';
+ s+='<path d="M'+X+' '+y(3520)+'H'+(X+W)+'" stroke="#c77a3a" stroke-width="2" stroke-dasharray="6 5"/>'+t(X+W-5,y(3520)-7,'هدف آموزشی ISO 5','text-anchor="end" font-size="14" fill="#a45d27"')+t(X+W,Y+H+42,'time (min)','font-size="15" text-anchor="end" fill="#496777"');host.querySelector('#recovery-plot').innerHTML=svg(s,880,315);host.querySelector('#achv').textContent=Math.round(speed*100)+'%';host.querySelector('#sv').textContent=nf(source);host.querySelector('#recovery-metrics').innerHTML=metrics([[q.recovery===null?'—':q.recovery.toFixed(2)+' min','آخرین عبور به زیر هدف'],[q.above.toFixed(2)+' min','مدت بالاتر از هدف'],[(q.energyRatio*100).toFixed(0)+'%','توان/انرژی نسبی فن تحت تشابه']]);}
+ host.querySelector('#ach').oninput=e=>{speed=+e.target.value/100;draw()};host.querySelector('#source').oninput=e=>{source=+e.target.value;draw()};host.querySelector('#door-pulse').onclick=e=>{door=!door;e.target.classList.toggle('active',door);e.target.setAttribute('aria-pressed',door);draw()};draw();return ()=>{}
+}
+
+export function defectsLab(host){let mode='short',dust=true;
+ host.innerHTML='<div class="lab-header"><span>یک ذره، سه نوع پیامد</span><span>Illustrative</span></div><div id="defect-canvas"></div><div class="pills">'+button('اتصال کوتاه','short',true)+button('قطع مسیر','open')+button('پوشاندن الگو','shadow')+'<button id="drop" class="pill active">ذره: فعال</button></div><div class="lab-caption" id="defect-label"></div>';
+ function draw(){let s=defs+rect(55,75,770,370,'url(#substr)');for(let i=0;i<6;i++){let x=100+i*122;s+=rect(x,100,42,320,'url(#metal)');s+=rect(x+7,108,4,300,'#ffedb7')}
+ if(mode==='open'&&dust)s+=rect(342,225,46,38,'#6586a4')+t(365,210,'OPEN','fill="#9f213c" font-weight="700" font-size="21" text-anchor="middle"');
+ if(mode==='short'&&dust)s+='<ellipse cx="405" cy="260" rx="79" ry="29" fill="url(#dust)" stroke="#913d36" stroke-width="2"/><path d="M 355 260 H 465" stroke="#fff3d2" stroke-width="3" stroke-dasharray="6 6"/>';
+ if(mode==='shadow'&&dust)s+='<circle cx="364" cy="257" r="68" fill="url(#dust)" opacity=".8"/><path d="M 350 224 L 380 290" stroke="#fff" stroke-dasharray="7 5" stroke-width="5"/>';
+ s+=t(74,56,'Patterned interconnect • plan view','font-size="20" fill="#416173"')+'<path d="M 104 477 H 226" stroke="#365870" stroke-width="3"/>'+t(164,505,'نمای شماتیک — بدون مقیاس','font-size="16" fill="#4b6677" text-anchor="middle"');
+ host.querySelector('#defect-canvas').innerHTML=svg(s,880,530);
+ let msg={short:'آلودگی رسانا یا پل‌زدن ناخواسته بین دو مسیر می‌تواند اتصال کوتاه بسازد؛ هر ذره الزاماً چنین رفتاری ندارد.',open:'جلوگیری از شکل‌گیری یک مسیر یا جدا شدن بخشی از آن می‌تواند اتصال را قطع کند.',shadow:'ذره روی سطح یا ماسک ممکن است مانع انتقال الگو شود. شکل نشان‌دهندهٔ یک حالت آموزشی است، نه اندازه‌گیری.'};host.querySelector('#defect-label').textContent=dust?msg[mode]:'در الگوی مرجع مسیرها مستقل و پیوسته‌اند.';
+ host.querySelectorAll('[data-choice]').forEach(b=>b.classList.toggle('active',b.dataset.choice===mode))}
+ bindChoices(host,v=>{mode=v;draw()});host.querySelector('#drop').onclick=e=>{dust=!dust;e.target.textContent='ذره: '+(dust?'فعال':'غیرفعال');e.target.classList.toggle('active',dust);draw()};draw();return ()=>{}
+}
+export function yieldLab(host){let A=1,D=.3;host.innerHTML='<div class="lab-header"><span>مدل پواسون برای نقص سطحی</span><span dir="ltr">Y = exp(−A D₀)</span></div><div id="yield-plot"></div><div class="range-row"><label>مساحت دای فرضی (cm²)<output id="Av"></output><input id="area" type="range" min=".1" max="3" step=".1" value="1"></label><label>چگالی نقص فرضی (cm⁻²)<output id="Dv"></output><input id="density" type="range" min="0" max="2" step=".05" value=".3"></label></div><div id="yield-metrics"></div>';
+ function draw(){let Y=poissonYield(A,D),s='<ellipse cx="409" cy="209" rx="384" ry="181" fill="#d4e2e9" stroke="#7892a2" stroke-width="6"/>',cols=13,rows=8,n=0;for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){let x=72+i*54,y=58+j*39;if([[x,y],[x+49,y],[x,y+34],[x+49,y+34]].some(([px,py])=>Math.hypot((px-409)/384,(py-209)/181)>0.97))continue;let u=Math.sin((j*cols+i+1)*72.91)*12478,u0=u-Math.floor(u);s+=rect(x,y,49,34,u0<Y?'#6aacb5':'#d58b76');n++}
+ s+='<ellipse cx="409" cy="209" rx="384" ry="181" fill="none" stroke="#466778" stroke-width="3"/>'+t(409,428,'Illustrative die map • same pseudo-random seed','text-anchor="middle" font-size="18" fill="#496777"');
+ host.querySelector('#yield-plot').innerHTML=svg(s,880,460);host.querySelector('#Av').textContent=A.toFixed(1);host.querySelector('#Dv').textContent=D.toFixed(2);host.querySelector('#yield-metrics').innerHTML=metrics([[(Y*100).toFixed(1)+'%','بازده نظری'],[n,'خانهٔ نمایشی'],['A × D₀','بدون بعد']])}
+ host.querySelector('#area').oninput=e=>{A=+e.target.value;draw()};host.querySelector('#density').oninput=e=>{D=+e.target.value;draw()};draw();return ()=>{}
+}
+export function filterLab(host,{reduced=false}={}){let mode='intercept',paused=reduced,time=0,last=performance.now(),raf=0;host.innerHTML='<div class="lab-header"><span>چرا فیلتر فقط یک الک نیست؟</span><span>Fibre transport</span></div><canvas class="particle-canvas"></canvas><div class="pills">'+button('برخورد لختی','impaction')+button('گیراندازی','intercept',true)+button('پخش براونی','diffusion')+'<button id="filter-pause" class="pill">'+(paused?'پخش':'توقف')+'</button></div><div id="filter-text" class="lab-caption"></div>';
+ const cv=host.querySelector('canvas'),ctx=cv.getContext('2d');const msg={intercept:'گیراندازی: ذره مسیر جریان را دنبال می‌کند، اما چون اندازه دارد با سطح الیاف تماس پیدا می‌کند.',impaction:'برخورد لختی: ذره نمی‌تواند به اندازهٔ جریان هوا مسیر خود را خم کند و به الیاف برخورد می‌کند.',diffusion:'پخش براونی: حرکت تصادفی ذرات کوچک احتمال برخوردشان با الیاف را تغییر می‌دهد.'};
+ function set(v){mode=v;time=0;host.querySelectorAll('[data-choice]').forEach(b=>b.classList.toggle('active',b.dataset.choice===v));host.querySelector('#filter-text').textContent=msg[v]}
+ function render(t){raf=requestAnimationFrame(render);let dt=Math.min(.04,(t-last)/1000);last=t;if(!paused)time+=dt;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;let ratio=Math.min(devicePixelRatio,1.5);if(cv.width!==Math.round(w*ratio)||cv.height!==Math.round(h*ratio)){cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio)}ctx.setTransform(cv.width/880,0,0,cv.height/450,0,0);ctx.fillStyle='#f0f8fa';ctx.fillRect(0,0,880,450);
+ ctx.strokeStyle='#a9cdd7';ctx.lineWidth=2;for(let k=0;k<6;k++){let y=50+k*70;ctx.beginPath();ctx.moveTo(12,y);ctx.bezierCurveTo(220,y,250,y+45,440,y+30);ctx.bezierCurveTo(640,y+15,680,y,858,y);ctx.stroke()}
+ let fibres=[[335,110,45],[472,245,62],[622,88,39],[312,353,43],[671,347,50]];
+ for(let [x,y,r] of fibres){let grad=ctx.createRadialGradient(x-r*.35,y-r*.35,3,x,y,r);grad.addColorStop(0,'#dce8ee');grad.addColorStop(1,'#668899');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#456879';ctx.stroke()}
+ for(let i=0;i<48;i++){let seed=(i*37+91)%97/97,phase=(time*.17+seed)%1,x=20+phase*830,y=42+(i*67%366),r=mode==='diffusion'?3:mode==='impaction'?9:6;if(mode==='diffusion'){y+=Math.sin(i*4+phase*72)*25+Math.cos(phase*150+i)*8}if(mode==='intercept')y+=Math.sin(phase*Math.PI)*22;
+ for(const [fx,fy,fr] of fibres){if(Math.hypot(x-fx,y-fy)<fr+r&&x<fx){let dy=y-fy,dx=-Math.sqrt(Math.max(0,(fr+r)**2-dy*dy));x=fx+dx;break}}
+ ctx.fillStyle=mode==='diffusion'?'#407cb3':mode==='impaction'?'#d48543':'#0a879a';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle='#386575';ctx.font='bold 19px sans-serif';ctx.fillText('AIRFLOW →',25,27);ctx.fillText('FIBRES',690,425);
+ }
+ bindChoices(host,set);host.querySelector('#filter-pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'پخش':'توقف'};set(mode);raf=requestAnimationFrame(render);return ()=>cancelAnimationFrame(raf);}

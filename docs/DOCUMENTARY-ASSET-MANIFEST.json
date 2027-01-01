@@ -1,0 +1,110 @@
+{
+  "nist-chamber": {
+    "file": "assets/documentary/nist-chamber.jpg",
+    "url": "https://www.nist.gov/image/cleanroom-schmidtjpg",
+    "credit": "NIST (2016)",
+    "rights_basis": "Official unmarked NIST photo",
+    "sha256": "d2e5842f9a69690a62955c8a9bbb0b8b4ec7941b00660c5f8b669dcbbbb3b309"
+  },
+  "nist-operator": {
+    "file": "assets/documentary/nist-operator.jpg",
+    "url": "https://www.nist.gov/image/dill02896jpg",
+    "credit": "K. Dill/NIST (2018)",
+    "rights_basis": "Official unmarked NIST photo under NIST public-information copying policy; retain photographer credit; no endorsement.",
+    "sha256": "9d83a28aa65d7ad77828b0140953dd6127320a87102d9c8a04dc89e4cf1c848d"
+  },
+  "nist-wafer-cleaner": {
+    "file": "assets/documentary/nist-wafer-cleaner.jpg",
+    "url": "https://www.nist.gov/image/post-cmp-wafer-cleanerjpg",
+    "credit": "NIST (2019)",
+    "rights_basis": "Official unmarked NIST photo",
+    "sha256": "8bcd19c812b778e49c70f449e38a7de7adcf057355fbbf927d254bb6d70a484a"
+  },
+  "nist-sem-10nm": {
+    "file": "assets/documentary/nist-sem-10nm.jpg",
+    "url": "https://www.nist.gov/image/sem980jpg",
+    "credit": "NIST (2016)",
+    "rights_basis": "Official unmarked NIST illustration",
+    "sha256": "08362690e06140364f11cfe518060f622f65151fa59037824cfff469322f847f"
+  },
+  "nist-boulder-bay": {
+    "file": "assets/documentary/nist-boulder-bay.jpg",
+    "url": "https://www.nist.gov/pml/boulder-microfabrication-facility-tools-capabilities-and-infrastructure",
+    "credit": "NIST Boulder",
+    "rights_basis": "Official unmarked facility photograph, JPEG re-encoding",
+    "sha256": "81c2c6b2c685f52bc2592f2c7ee3d716e04311b69d82cc25ad9317176ff1ed71"
+  },
+  "nist-boulder-chase": {
+    "file": "assets/documentary/nist-boulder-chase.jpg",
+    "url": "https://www.nist.gov/news-events/news/2012/11/new-boulder-clean-room-open-business",
+    "credit": "NIST Boulder (2012)",
+    "rights_basis": "Official unmarked facility photo, JPEG re-encoding",
+    "sha256": "82f90260b31164b4877137dd5db840d6bd5406ce01dacc8c30280e4e6ec0b386"
+  },
+  "nist-boulder-floor": {
+    "file": "assets/documentary/nist-boulder-floor.jpg",
+    "url": "https://www.nist.gov/news-events/news/2012/11/new-boulder-clean-room-open-business",
+    "credit": "NIST Boulder (2012)",
+    "rights_basis": "Official unmarked facility photo, JPEG re-encoding",
+    "sha256": "69e05aa93f5ec3402e5dd2fcefda38b749861b5839c01cbe9318f883438fcfcd"
+  },
+  "nist-defect-2013": {
+    "file": "assets/documentary/nist-defect-2013.jpg",
+    "url": "https://www.nist.gov/news-events/news/2013/05/new-3d-defect-detection-fills-important-industry-gap",
+    "credit": "NIST, patterned array supplied by SEMATECH (2013)",
+    "rights_basis": "NIST measurement images and simulation on official unmarked page; sample supplied, no third party credit on figure",
+    "sha256": "f8c92202f4daba17d7c1df990c2335d018dff3b7de61ac180c9c286111419eb0"
+  },
+  "nasa-yellow": {
+    "file": "assets/documentary/nasa-yellow.jpg",
+    "url": "https://images.nasa.gov/details/GRC-1998-C-01261",
+    "credit": "NASA Glenn GRC-1998-C-01261",
+    "rights_basis": "NASA educational media guidelines; exact photo verified via https://commons.wikimedia.org/wiki/File:Clean_room.jpg (PD-USGov-NASA), primary image page failed web reader",
+    "sha256": "531015bb1d006172b4108a06c46b2ea2218bfd5b4817f18bdf57f3ae289d77ba"
+  },
+  "microscope": {
+    "file": "assets/documentary/microscope.jpg",
+    "url": "https://www.nist.gov/image/nanofab-worker-looking-screen",
+    "credit": "B. Hayes/NIST (2022)",
+    "rights_basis": "Official unmarked photo",
+    "sha256": "aba1d3e2e441b16b9de79f923db77a4647dc37a011474d19cec2597da2067e0d"
+  },
+  "wetbench": {
+    "file": "assets/documentary/wetbench.jpg",
+    "url": "https://www.nist.gov/image/nanofab-worker-standing-counter",
+    "credit": "B. Hayes/NIST (2022)",
+    "rights_basis": "Official unmarked photo",
+    "sha256": "407e9fde0ea5c31664975d2c7622f8d40f6952bac7a4ddd4958b6d0a6f623125"
+  },
+  "0": {
+    "file": "assets/documentary/0.jpg",
+    "url": "https://www.nist.gov/system/files/documents/2025/09/11/nanofab_one_pager.pdf",
+    "credit": "NIST, NanoFab brochure (2019)",
+    "rights_basis": "NIST-authored official brochure with no photo copyright marking; only individual photographic region extracted, no page or PDF.",
+    "sha256": "696ea368a6b230bf1bd23697b8f15fd93a284f5019cab20324accc54954de8c5"
+  },
+  "1": {
+    "file": "assets/documentary/1.jpg",
+    "url": "https://www.nist.gov/system/files/documents/2025/09/11/nanofab_one_pager.pdf",
+    "credit": "NIST, NanoFab brochure (2019)",
+    "rights_basis": "NIST-authored official brochure with no photo copyright marking; only individual photographic region extracted, no page or PDF.",
+    "sha256": "18892886eb311c3ac4ed780589c25a464df23256aa8b89b91e1ca2a01a05a727"
+  },
+  "2": {
+    "file": "assets/documentary/2.jpg",
+    "url": "https://www.nist.gov/system/files/documents/2025/09/11/nanofab_one_pager.pdf",
+    "credit": "NIST, NanoFab brochure (2019)",
+    "rights_basis": "NIST-authored official brochure with no photo copyright marking; only individual photographic region extracted, no page or PDF.",
+    "sha256": "240a8d211bbc688d692f8549dd90c527af72dd8e9a529a7d6a0d3c0fd033b33a"
+  },
+  "whitfield": {
+    "status": "citation card only",
+    "url": "https://www.sandia.gov/labnews/2026/06/17/cleanrooms-here-there-everywhere/",
+    "reason": "Sandia archival photograph rights not clearly established"
+  },
+  "lbl-ffu-rig": {
+    "status": "citation card only",
+    "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-61684.pdf#page=46",
+    "reason": "LBNL contractor report image rights not established; source remains linked"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "case_count": 2004,
+  "scalar_comparisons": 10020,
+  "max_normalized_error": 6.179758324627819e-16,
+  "method": "exact rational SI conversion, independent Python Fractions"
+}

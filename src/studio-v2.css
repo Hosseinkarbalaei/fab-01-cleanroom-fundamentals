@@ -1,0 +1,118 @@
+/* FAB LAB SYSTEM / v2 — one stable dark projection system.
+   White technical fields are drawings inside the stage, never alternate slide backgrounds. */
+:root{--lab-bg:#101D2B;--lab-surface:#142636;--lab-panel:#182D3D;--lab-ink:#F6F5F0;--lab-muted:#b9c8c9;--lab-line:#355464;--lab-teal:#62D6C5;--lab-copper:#E7B36C;font-family:FabSans,Vazirmatn,sans-serif}
+#screen,#screen.special-screen,#screen[data-sec]{--bg:var(--lab-bg);--paper:var(--lab-bg);--navy:var(--lab-ink);--ink:var(--lab-ink);--accent:var(--lab-teal);--pale:#213B49;--line:var(--lab-line);--key:var(--lab-copper);background:var(--lab-bg);color:var(--lab-ink)}
+#slide.normal{background:var(--lab-bg);padding:30px 52px 52px;gap:18px;display:grid;grid-template-rows:116px minmax(0,1fr);isolation:isolate;position:relative;height:100%;width:100%;overflow:hidden}
+#slide.normal::after{content:"";inset:0;position:absolute;pointer-events:none;opacity:1;background:radial-gradient(ellipse at 100% 0%,#193947 0,transparent 40%),linear-gradient(180deg,transparent 96%,#15505924 96%);mask-image:none;z-index:-1}
+.slide-titlebar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:center;position:relative;height:116px;min-height:0;border-bottom:0;padding:0 0 15px;direction:rtl}
+.slide-titlebar:after{position:absolute;right:0;bottom:0;width:100%;height:1px;content:"";background:linear-gradient(270deg,#62d6c5 0,#62d6c5 11%,#395868 11%,#395868 100%)}
+.title-text{grid-column:1/10;grid-row:1;position:relative;min-width:0;padding-right:26px;border-right:solid 1px #527c80}
+.title-text::before{position:absolute;right:-5px!important;top:6px;bottom:auto!important;content:"";height:17px!important;width:9px!important;background:#62d6c5!important;clip-path:none!important;border-radius:2px;box-shadow:0 0 14px #62d6c577;animation:beacon .7s ease both}
+.title-text::after{content:"";position:absolute;right:-2px;bottom:-2px;height:2px;width:98px;background:linear-gradient(90deg,transparent,#62d6c5);transform-origin:right;animation:revealStroke .7s ease both}
+@keyframes revealStroke{from{transform:scaleX(.03);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes beacon{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font:700 19px/1.1 FabSans,Vazirmatn,sans-serif;letter-spacing:1.3px;color:#62d6c5;direction:ltr;text-align:right;margin:0 0 8px;text-transform:none}
+.slide-titlebar h1{font:700 42px/1.42 FabSans,Vazirmatn,sans-serif;letter-spacing:-.6px;color:#f6f5f0;margin:0;white-space:normal;text-align:right;animation:labTitle .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes labTitle{from{opacity:0;clip-path:inset(0 0 0 100%);transform:translateX(8px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.studio-id{grid-column:10/13;grid-row:1;justify-self:stretch;justify-content:flex-start;display:flex;gap:12px;margin:0;direction:ltr;color:#89cbc7;padding-left:4px}
+.studio-id .folio{font:700 65px/1 FabSans,Vazirmatn,sans-serif;letter-spacing:-2px;color:#f6f5f0;opacity:1;min-width:70px;text-align:center}
+.studio-id .section-label{font:400 15px/1.45 FabSans,Vazirmatn,sans-serif;color:#bdcccf;width:132px;max-width:132px;text-align:right}
+.studio-id .section-label small{font:700 15px/1.2 FabSans;letter-spacing:1px;color:#62d6c5;margin-bottom:4px}
+.studio-wafer{width:56px;height:56px;color:#62d6c5;opacity:.78;flex-shrink:0}
+.slide-grid{min-width:0;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:18px;direction:rtl;align-items:stretch}
+.slide-grid .visual-frame{grid-column:1/9;grid-row:1;min-height:0;min-width:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid #426274;background:#182D3D;box-shadow:0 8px 24px #07111a50;isolation:isolate;direction:rtl}
+.slide-grid .lesson-copy{grid-column:9/13;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:0;align-self:stretch;align-items:stretch;overflow:hidden;background:transparent;border:0;border-right:1px solid #355464;padding:0 18px 0 0}
+.lesson-copy p,.lesson-copy p:first-child,.lesson-copy p:not(:first-child){background:transparent;border:0;border-bottom:1px solid #33505f;box-shadow:none;padding:0 0 17px 0;margin:0 0 17px;font:400 25px/1.73 FabSans,Vazirmatn,sans-serif;color:#f6f5f0;letter-spacing:0;text-align:right;position:relative;overflow:visible;min-width:0}
+.lesson-copy p:first-child{font-weight:700;color:#f6f5f0}
+.lesson-copy p:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.lesson-copy .key{color:#e7b36c;font-weight:700;font-family:FabSans,Vazirmatn}
+.lesson-copy .key bdi{color:inherit}
+.visual-frame .visual-inner{width:100%;height:100%;padding:15px;display:flex;flex-direction:column;position:relative;min-height:0;flex:1;background:#ecf1ec;overflow:hidden}
+.visual-frame .visual-inner:has(>.studio-viz){padding:10px;background:#142636}
+.visual-frame .visual-inner:has(>.studio-evidence-grid){background:#142636}
+.visual-frame .visual-inner.three{background:#dbe5ea;padding:0}
+.visual-frame .visual-inner>img{object-fit:cover;width:100%;height:100%}
+.visual-caption{font:400 16px/1.45 FabSans,Vazirmatn,sans-serif;min-height:38px;color:#cad8d9;background:#142636;border-top:1px solid #426274;padding:6px 14px;gap:8px}
+.visual-caption .tag{font-weight:700;font-size:14px;background:#264552;color:#a8eddd;border-radius:5px}
+.viz-svg text,.studio-viz text{font-family:FabSans,Vazirmatn,sans-serif}
+.visual-inner .viz-svg{max-height:100%;max-width:100%;min-height:0}
+#slide[data-scene="hero"] .visual-inner,#slide[data-scene="photoSafety"] .visual-inner,#slide[data-scene="photoInspect"] .visual-inner,#slide[data-scene="photoYellow"] .visual-inner,#slide[data-scene="nist"] .visual-inner{padding:0;background:#182d3d}
+#slide .full-photo{border-radius:0}
+#slide .full-photo img{object-fit:contain}
+#slide .photo-grid{padding:7px;gap:8px}
+#slide .photo-grid figure{border-radius:6px}
+#slide .photo-grid figcaption{color:#fff;background:#101d2bcc;font-size:16px}
+#slide .lab-header{font-family:FabSans}
+#slide .lab-header span{color:#1b3c4b}
+#slide .studio-evidence-grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr)}
+#slide .studio-evidence-grid figure{background:#182d3d}
+#slide[data-scene="history"] .visual-inner{background:#142636}
+#slide[data-scene="history"] .history-events>div{background:#213c49;border-left:4px solid #62d6c5;border-right:0;color:#f6f5f0;border-radius:6px;box-shadow:none}
+#slide[data-scene="history"] .history-events b{font:700 51px/1 FabSans;color:#e7b36c}
+#slide[data-scene="history"] .history-events>div span{font:700 24px/1.5 FabSans;color:#f6f5f0}
+#slide[data-scene="room-game"]{padding:30px 52px 52px;gap:18px}
+#slide[data-scene="room-game"] .slide-grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+#slide[data-scene="room-game"] .slide-grid .visual-frame{grid-column:1/9;grid-row:1}
+#slide[data-scene="room-game"] .slide-grid .lesson-copy{grid-column:9/13;grid-row:1;display:flex;flex-direction:column;gap:0}
+#slide[data-scene="room-game"] .lesson-copy p{font:400 25px/1.73 FabSans,Vazirmatn}
+#slide[data-scene="room-game"] .lesson-copy p:first-child{font-weight:700}
+#slide[data-scene="room-game"] h1{font-size:42px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-map{width:136px;top:12px;left:12px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-hud{width:202px;top:12px;right:12px;padding:8px 11px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-hud strong{font-size:17px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-hud small{font-size:14px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-tools{width:calc(100% - 365px);top:12px;left:49%;gap:4px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-tools button{font-size:12px;padding:6px;min-height:31px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-inspect{width:360px;top:12px;right:12px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-move{left:12px;bottom:12px}
+#slide[data-scene="room-game"]:not(.game-zoomed) .game-reset{right:12px;bottom:12px}
+#slide.game-zoomed{padding:0!important}
+#slide.game-zoomed .slide-grid{position:absolute;inset:0;display:block!important}
+#slide.game-zoomed .slide-grid .visual-frame{height:100%;width:100%;display:flex;grid-column:auto;grid-row:auto;border:0;border-radius:0;box-shadow:none}
+#slide.game-zoomed .slide-titlebar,#slide.game-zoomed .lesson-copy,#slide.game-zoomed .visual-caption{display:none!important}
+#footer{background:#132631f5;border:1px solid #416671;box-shadow:0 5px 20px #07111988;border-radius:12px}
+#footer .footbtn{color:#dce8e8;font-size:15px}
+#footer .footbtn.primary{background:#62d6c5;color:#102735}
+#footer .slide-num{color:#e7b36c;font-family:FabSans}
+#footer #progress{background:#62d6c5}
+#footer.idle{opacity:0;pointer-events:none}
+.cover-grid,.bism-page{background-color:#101D2B}
+.cover-panel h1,.cover-panel .uni-lockup b{font-family:FabSans,Vazirmatn}
+.cover-panel .eyebrow,.cover-panel .subtitle{font-family:FabSans,Vazirmatn}
+.cover-panel h1{font-size:71px;line-height:1.42}
+.cover-panel .eyebrow{font-size:26px;letter-spacing:4px}
+.cover-panel .subtitle{font-size:28px;letter-spacing:1px}
+.cover-panel .credit{font-size:25px}
+.bism-page{background:radial-gradient(ellipse at 50% 43%,#193b46,#101d2b 52%,#101d2b 100%)}
+.bism-label{font-family:FabSans}
+@media(prefers-reduced-motion:reduce){.title-text::before,.title-text::after,.slide-titlebar h1{animation:none!important}}
+.lesson-copy p:first-child,#slide[data-scene="room-game"] .lesson-copy p:first-child{font-weight:400;color:#f6f5f0}
+.visual-frame .visual-inner.advanced{background:#142636;padding:12px;gap:7px;color:#f6f5f0}
+.adv-head{color:#a6e7dc;font:700 19px/1.4 FabSans;text-align:right;padding:3px 8px;flex:none}
+.adv-graphic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.adv-viz text{font-family:FabSans,Vazirmatn,Arial}
+.advanced .pills{gap:8px;margin:2px 0 1px;flex:none}
+.advanced .pill{border:1px solid #507582;background:#223e4b;color:#f6f5f0;border-radius:6px;font-size:19px;padding:7px 13px}
+.advanced .pill.active{background:#62d6c5;color:#102735;border-color:#62d6c5;font-weight:700}
+.advanced .lab-caption{color:#c5d8d7;font-size:17px;line-height:1.5;min-height:0;padding:4px 5px}
+.adv-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:none}
+.adv-metrics>div{background:#203c4a;border:1px solid #416777;border-radius:6px;padding:6px;text-align:center;color:#f6f5f0}
+.adv-metrics b{display:block;font:700 23px/1.2 FabSans;color:#e7b36c}
+.adv-metrics small{font-size:16px;line-height:1.45;color:#c4d8d6;display:block}
+.adv-evidence{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;flex:1;min-height:0;direction:ltr}
+.adv-evidence figure{margin:0;display:flex;flex-direction:column;min-height:0;background:#203c4a;border-radius:8px;overflow:hidden}
+.adv-evidence figure img{object-fit:contain;min-height:0;flex:1;width:100%;background:#142636}
+.adv-evidence figcaption{font:400 15px/1.5 FabSans;padding:8px;direction:rtl;text-align:center;color:#f6f5f0}
+.adv-evidence>div{display:flex;min-height:0}
+.slide-titlebar:after{transform-origin:right;animation:labRule .52s cubic-bezier(.16,1,.3,1) both}
+@keyframes labRule{from{clip-path:inset(0 0 0 100%);opacity:.15}to{clip-path:inset(0 0 0 0);opacity:1}}
+.studio-id .folio{position:relative;border-bottom:2px solid #62d6c5;padding-bottom:4px}
+.studio-id .folio::before{content:"";position:absolute;left:0;bottom:-2px;width:20%;height:2px;background:#e7b36c}
+.studio-id .studio-wafer{transform-origin:center;animation:waferSettle .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes waferSettle{from{transform:rotate(-16deg) scale(.9);opacity:.15}to{transform:rotate(0) scale(1);opacity:.78}}
+@media(prefers-reduced-motion:reduce){.slide-titlebar:after,.studio-id .studio-wafer{animation:none!important}}
+
+#slide[data-scene="room-game"] .lesson-copy p:first-child{border-left:0;padding-right:0}
+.adv-metrics small{font-size:17px}
+.adv-evidence.photo-zoom{grid-template-columns:1fr}
+.adv-evidence.photo-zoom>div{display:none}
