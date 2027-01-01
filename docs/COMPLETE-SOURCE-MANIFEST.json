@@ -1,0 +1,430 @@
+{
+  "entrypoint": "index.html",
+  "edition": "public",
+  "files": {
+    "Fab-Start-01-Speaker-Script.pdf": {
+      "sha256": "0b421b85b782af2d252c1bec77c750166a1587da0fa844d77de6808d83301eb0",
+      "bytes": 1541601
+    },
+    "LICENSE-SCOPE.md": {
+      "sha256": "079e97c4c3efc3c7489f4a0566b0f924af017907fa9741ac64e6c2daa550fa8c",
+      "bytes": 630
+    },
+    "index.html": {
+      "sha256": "48b516433abd48867df4ff527cc5c0487236ee4c8ee6fb314ceaf12d6e7e8848",
+      "bytes": 17966230
+    },
+    "build.py": {
+      "sha256": "6d3336965e6cb05af4e82ac7555e44faa0b86d56a8f02f51f1bc7499d058e792",
+      "bytes": 2803
+    },
+    "README.md": {
+      "sha256": "54803fa4fb430e6d3391acc940ad88bf42a684241d59f9a67bfd68979b4b674b",
+      "bytes": 2874
+    },
+    "package_public.py": {
+      "sha256": "7a0fd1bc85333167b0d281659d77f0649caf57f9bf26a1d3e26ce35b34f48d1f",
+      "bytes": 1699
+    },
+    "LICENSE": {
+      "sha256": "5278b11de84eb201c12120a4eaad8dcb6fb8f536c44bdba28e90215c07107d49",
+      "bytes": 1098
+    },
+    "CHANGELOG.md": {
+      "sha256": "37641e6ebaeee4ccadf6e73ebc53d4fb81eb0367e6ddafc62348ad5fba79aba0",
+      "bytes": 419
+    },
+    "package.json": {
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "bytes": 18
+    },
+    ".gitignore": {
+      "sha256": "a4682fdca82d8922cc4ea4667ee2bfb8968f1978fb40b02c38b02d54aee22579",
+      "bytes": 181
+    },
+    "build_assets.py": {
+      "sha256": "cf3890d41de56209aade320ba89f72a8c56dbd08bd21c7a0a23d006d207cbd25",
+      "bytes": 3925
+    },
+    "AGENTS.md": {
+      "sha256": "527d1c9be069769eeb5d7ef3c9674bef0f2f9372ac6ff18eda404819da805e0e",
+      "bytes": 474
+    },
+    "CONTRIBUTING.md": {
+      "sha256": "dc169b77219e8c4ee1d51e68669f43576e8b1142ae0da2ed4479af1b7b30df94",
+      "bytes": 411
+    },
+    "README.fa.md": {
+      "sha256": "5cff1b66b442da55b0775d0b659cc89c52310d2881b3a481566df52daa053dec",
+      "bytes": 1883
+    },
+    "deps/public-screens.mjs": {
+      "sha256": "c101ac414839603a2b619807d7e8d660058f08909487944c67b89672c658266d",
+      "bytes": 820
+    },
+    "deps/release-entry-qa.mjs": {
+      "sha256": "06a1918edf7f242629413daaac30a525bb2ba333782b13a2e95f8b5f5907c212",
+      "bytes": 3615
+    },
+    "deps/package.json": {
+      "sha256": "2bd21668e535df77f8717aa8686c75be0e0e55b729485edd3842053660334ef8",
+      "bytes": 482
+    },
+    "deps/speaker-pdf.mjs": {
+      "sha256": "e4298e367459e3a8a96016493543e5db2c20afaa6bce2665c2f75c7542b3c035",
+      "bytes": 7029
+    },
+    "deps/package-lock.json": {
+      "sha256": "36a697e639ced8fa2ce0f5d37f41d59f0e9cfe4103464d6e755d6bfe556a8b78",
+      "bytes": 16491
+    },
+    "media/render_airflow.py": {
+      "sha256": "d41ce6ba56db5fdbacfac08b822dad477d57e11eee62feb1034bd242273528db",
+      "bytes": 10673
+    },
+    "media/render_deposition.py": {
+      "sha256": "2ae79ae34c688ae8522ea4c8d032de56cea7f63d9f7097fcfa057815faabaa44",
+      "bytes": 12918
+    },
+    "docs/DOCUMENTARY-ASSET-MANIFEST.json": {
+      "sha256": "e7955a17814d08c85dc603453f44570aaa5f36427fac12f0487b0656859b9a37",
+      "bytes": 5738
+    },
+    "docs/ARCHITECTURE.md": {
+      "sha256": "092fc07a8b4a4e131702c9264ac0b808ba3fcb70754fc6c28d2b926125f93c84",
+      "bytes": 827
+    },
+    "docs/ROADMAP.md": {
+      "sha256": "5119a73275da9aa8137eff893832eea705d91b37acafeae627e44a3c01708cc4",
+      "bytes": 420
+    },
+    "docs/RELEASE-NOTES.md": {
+      "sha256": "d04a4a76359b5b8e90cb2195773a24bd93b05a6da56ef87e17a2c2c043282d38",
+      "bytes": 1005
+    },
+    "docs/PROJECT_STATUS.md": {
+      "sha256": "da4de8888439361297d1a510b1fc94866f6a677b407db14feaa4ad43bb65d11b",
+      "bytes": 310
+    },
+    "docs/ASSET-LICENSES.md": {
+      "sha256": "15a47e0de393a0cf36d319cb29f6d3ede60e80b0a635998663702e8faab37a74",
+      "bytes": 2543
+    },
+    "src/advanced-labs.js": {
+      "sha256": "d3742c3c7830f3d6a71c62822c9cbab1a9f74b6e25a00c2c3185e1026bbc35e0",
+      "bytes": 15812
+    },
+    "src/esd-hbm.js": {
+      "sha256": "557df0e96d267c638d661349bc87674ca5ceadcf03c7e430742741898199d884",
+      "bytes": 9519
+    },
+    "src/lesson.js": {
+      "sha256": "efce83a3ce4ba4a4b6a091c1c5869b13f80fc4f5b15aca925fbe1fb5bb5c90a7",
+      "bytes": 51761
+    },
+    "src/studio-v2.css": {
+      "sha256": "598621427bccd2b8a78ea009bdea9a962d41d62cf0ca4ca7412cec724c48ab4c",
+      "bytes": 12198
+    },
+    "src/models.mjs": {
+      "sha256": "aab17f42a785288ac45faea9964c29b14efbe8bf089665659358d65ac6c0358f",
+      "bytes": 5210
+    },
+    "src/micro-defects.css": {
+      "sha256": "5b8065cc26d0c07d2c763efbd832bf208a3f77d081b67e98bc377f4d86d1adbe",
+      "bytes": 3468
+    },
+    "src/studio-v4.css": {
+      "sha256": "a7410e3f2537eba4b58de9744a97ba0003e72d7aae654cfbc1ca56fa9e1cfb0b",
+      "bytes": 26258
+    },
+    "src/labs.js": {
+      "sha256": "c5e923e43fa3f27a5361f203ee957ad75cb97a946b3a9303298ae2ee628b82c3",
+      "bytes": 21475
+    },
+    "src/research-trends.css": {
+      "sha256": "99bb5ef1178e8d64340b6dd7d5a5ff0aefbee9b2c54b028534febd75ea74a2e7",
+      "bytes": 1832
+    },
+    "src/studio.css": {
+      "sha256": "d9b70a131dce62cc66c5afd64acc7d1fb0ec37ce8bd6d151c88c7ee5d136fb07",
+      "bytes": 18271
+    },
+    "src/micro-defects-3d.js": {
+      "sha256": "3d811e6bf8ee68e6d10d18c44eb7a388fcb2dda31ac8313c26e10ad8c4e7ccf2",
+      "bytes": 11968
+    },
+    "src/sources.js": {
+      "sha256": "2734ffb8ebdfcf1051b7f297b614253b023bdd2a3d90983552821bfa0e084af7",
+      "bytes": 42419
+    },
+    "src/diagrams.js": {
+      "sha256": "bc93b08ddd61b55a10b903a872676a232217017e5f2ff10591df8b565c6edf32",
+      "bytes": 28471
+    },
+    "src/studio-diagrams.js": {
+      "sha256": "ff63e5b4516931659ed2a74bbca5faa38289732c8148570f7de803de047e0444",
+      "bytes": 13514
+    },
+    "src/esd-hbm.css": {
+      "sha256": "27f72007530ff07d4fcc018d498ac60cf7d049ddec176d3d65939d38343a1ac4",
+      "bytes": 918
+    },
+    "src/scene_test.js": {
+      "sha256": "e880b2accfa3c2731c9320221277e9b2ad8e52dfc09b125630727f64ce177129",
+      "bytes": 94
+    },
+    "src/motion.js": {
+      "sha256": "7e513cd0feb54128926b75a80340183350a68d3dbd5c5019cc06121a4480d5bb",
+      "bytes": 3649
+    },
+    "src/atlas-labs.js": {
+      "sha256": "834eb6abd07505fd683c6a1079885a33809daca552376e2d7fcb431986c09314",
+      "bytes": 25329
+    },
+    "src/app.js": {
+      "sha256": "a181abdb49ab6688b7ad13351bf3e6e5910e000c946bfc5a2a28e018e9dad517",
+      "bytes": 82243
+    },
+    "src/chemical-lab.js": {
+      "sha256": "5e387a15086fc34dc5df34c26746d2f703dc0ec8e89938ae8b909551b59cdeb5",
+      "bytes": 10328
+    },
+    "src/studio-review.css": {
+      "sha256": "1c05a6c99cb0a69d1311f90abec3006ed868f83a80485825d604d311af051130",
+      "bytes": 28165
+    },
+    "src/studio-v3.css": {
+      "sha256": "9e9e9bd764a39b3162958976c391aca253d389cfd8eaff8441739405c90f3b10",
+      "bytes": 17071
+    },
+    "src/deposition.js": {
+      "sha256": "04dd75bfdff8a25da428d0cdef3b6c81bab4c5486993f70d6a68bf529043d2e9",
+      "bytes": 6934
+    },
+    "src/research-trends.js": {
+      "sha256": "2e284ff265cf9b3f98e3dfc79b493c668d10972eba1553b9539a157750608c26",
+      "bytes": 6533
+    },
+    "src/style.css": {
+      "sha256": "82c4ac6de77e2d525db4ffa00146fe6c1e60956f8750699af48b2d645be621fa",
+      "bytes": 23345
+    },
+    "src/esd-3d.js": {
+      "sha256": "2e458172d62bae891da7f557d407ebdda7cbead8ba7d382440c770fc60c08b3a",
+      "bytes": 11648
+    },
+    "src/room.js": {
+      "sha256": "d9121d57f8f4edbfd7eb7949779c7eb69750152f73dba152040d1995b0525486",
+      "bytes": 86081
+    },
+    "src/speaker-notes.mjs": {
+      "sha256": "e7a7d49c6d1fe45918f67046f4153e8ef2e2c8fed6f5571ed9bb826c6f9dc58c",
+      "bytes": 26895
+    },
+    "src/shell.html": {
+      "sha256": "58022904642dea455305e61c73bc0a59175e783a162c64d3cb36ca4c70904909",
+      "bytes": 788
+    },
+    "cpp-verify/compare-browser.mjs": {
+      "sha256": "4452c4524f3eaa84b01c95cbdfd737e58b72765859a8492ddc2374a3b336af16",
+      "bytes": 3431
+    },
+    "cpp-verify/cleanroom_reference.cpp": {
+      "sha256": "c0c8eafee13489d1762a290de8f0a1a099951e7b02755c36c8f14e0ad65223b3",
+      "bytes": 4399
+    },
+    "python/test_two_zone_reference.py": {
+      "sha256": "a55163ce8d1ae8c47becd7d48f25e4cd9495ede638cb612d45040d83a12086ad",
+      "bytes": 3660
+    },
+    "python/two_zone_reference.py": {
+      "sha256": "fcb2d8af8e4634f9d4d23767a1463c2c81963d33e660f0fb5890aa359e02c89b",
+      "bytes": 1668
+    },
+    "python/verify_deposition.py": {
+      "sha256": "52be3bc918b393f78e81de977e3cc8c63007fa31d60d76b53945ba76ac539097",
+      "bytes": 1703
+    },
+    "tests/hbm.test.mjs": {
+      "sha256": "8953517631d39e99a17cd0c418d7cf9c8df3d283d41e86678f2c321865e0a95f",
+      "bytes": 733
+    },
+    "tests/deposition.test.mjs": {
+      "sha256": "3e71e30cfa9b19f78daa8c5131ca1470f031f7e2ab600fb9c8a6cbb469b1558d",
+      "bytes": 1072
+    },
+    "tests/models.test.mjs": {
+      "sha256": "1b70d6907464cf68ef74eb08c4dc452131571eefa2f7d82bd0c3c3c5893ec4ce",
+      "bytes": 2784
+    },
+    "assets/deposition-motion.webm": {
+      "sha256": "1013dd69bd059501843a81903a479cb8cb6c829671e944805bce9d8ee3ebb2a5",
+      "bytes": 1275395
+    },
+    "assets/atlas-hero.jpg": {
+      "sha256": "2010b84ec5a534eed15b165f6d115208f829f890ac44cc0d006db52034baa368",
+      "bytes": 361294
+    },
+    "assets/atlas-fab-cutaway.jpg": {
+      "sha256": "9352e79873fe62d451091a746b2018747ee98b2005545d07852ce02ff3818b08",
+      "bytes": 411364
+    },
+    "assets/atlas-bism-ornament.jpg": {
+      "sha256": "d4875a02cdab5113d92d1c9a8fb452f87c37d19c9f8e3cf04d284021c3c1d5e2",
+      "bytes": 345072
+    },
+    "assets/airflow-motion.webm": {
+      "sha256": "e206c42ad723ed545034b3c314372d113efe13de94266993915401abffaa18f5",
+      "bytes": 926324
+    },
+    "assets/deposition-motion-poster.jpg": {
+      "sha256": "68372f68479e37d195f9dff6b741f1c7bbde093fab29809c81503aad1fbe3c3b",
+      "bytes": 113083
+    },
+    "assets/airflow-motion-poster.jpg": {
+      "sha256": "742b7c4e2278b1957465e8a380dc9c05382178c5835286c282f36a954968bcd6",
+      "bytes": 125349
+    },
+    "assets/atlas-gown-concept.png": {
+      "sha256": "e7c1c4d11ca63b05bbd1550013faebecb3fd180a1fbbb32014def99fb1749d20",
+      "bytes": 883308
+    },
+    "docs/media/particle-deposition-model.jpg": {
+      "sha256": "b83d290fe41c115ca3f0401e7039c342924072242818b646e7e2f5d6f3c5919b",
+      "bytes": 159723
+    },
+    "docs/media/virtual-fab.jpg": {
+      "sha256": "d667be52f51300d82ed8530d75d4432b3648eaa2ad2ae894dbc9e3e31c4b6d17",
+      "bytes": 137736
+    },
+    ".github/workflows/ci.yml": {
+      "sha256": "e78b588ace4a65a92b479ed0717e05133906cf03b19d8385bde19968718edf1e",
+      "bytes": 557
+    },
+    "tests/qa/public-python.log": {
+      "sha256": "2464a5df90537a65be7acba70df23d38cfc49bc3e502082b77f74761bf1387ad",
+      "bytes": 106
+    },
+    "tests/qa/public-entry-qa.json": {
+      "sha256": "a9425fbbbdbe2b4d79e240a0bb9b1b2b0ef9e31c5c8bc44edf63ac53eb235333",
+      "bytes": 9508
+    },
+    "tests/qa/public-js.log": {
+      "sha256": "4581467eab406939a32cfd243a7f61bb1dd046dcffffccccd32672089cb08a88",
+      "bytes": 920
+    },
+    "tests/qa/public-deposition.log": {
+      "sha256": "e59d42404e0f8c6ea448eb38a3561596193d1c61d956603fc59177f90543bc43",
+      "bytes": 179
+    },
+    "tests/qa/public-cpp.log": {
+      "sha256": "c9cb0b81b3b328a1895f2f87eb93ee00d59ef284748878add91a5f616f7f9918",
+      "bytes": 393
+    },
+    "tests/qa/public-entry-qa.log": {
+      "sha256": "2be58708e92579b85bceab7edc006dbc26ecdaee4b63c5b667c3c85eab633ba9",
+      "bytes": 1036
+    },
+    "assets/fonts/SansArabic-Regular.ttf": {
+      "sha256": "ff0eab22a00b9988123264192ebfbc48496c77f34a6948da7ed7caecad272a65",
+      "bytes": 244072
+    },
+    "assets/fonts/OFL-Vazirmatn.txt": {
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+      "bytes": 4391
+    },
+    "assets/fonts/BarlowCondensed-Bold.ttf": {
+      "sha256": "415b7b23a7f3718e8f4aff253f191f56210ec4f964160a3d0f54834c3ea6912c",
+      "bytes": 104316
+    },
+    "assets/fonts/OFL-Fustat.txt": {
+      "sha256": "197945947b2b8a0b9fc5622d9136d5f83c423f7f2e900c10bfb8b8cde8a45c47",
+      "bytes": 4391
+    },
+    "assets/fonts/OFL-BarlowCondensed.txt": {
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "bytes": 4377
+    },
+    "assets/fonts/Vazirmatn.ttf": {
+      "sha256": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca",
+      "bytes": 241328
+    },
+    "assets/fonts/SansArabic-Bold.ttf": {
+      "sha256": "ac7e7fba02c6c33fd1adfe97222c3fb126c28807de14411c2fcffded4449ccb6",
+      "bytes": 252940
+    },
+    "assets/fonts/NOTICE-Noto.txt": {
+      "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125",
+      "bytes": 5208
+    },
+    "assets/documentary/nist-chamber.jpg": {
+      "sha256": "d2e5842f9a69690a62955c8a9bbb0b8b4ec7941b00660c5f8b669dcbbbb3b309",
+      "bytes": 41494
+    },
+    "assets/documentary/nist-operator.jpg": {
+      "sha256": "9d83a28aa65d7ad77828b0140953dd6127320a87102d9c8a04dc89e4cf1c848d",
+      "bytes": 178415
+    },
+    "assets/documentary/nist-boulder-chase.jpg": {
+      "sha256": "82f90260b31164b4877137dd5db840d6bd5406ce01dacc8c30280e4e6ec0b386",
+      "bytes": 113892
+    },
+    "assets/documentary/1.jpg": {
+      "sha256": "18892886eb311c3ac4ed780589c25a464df23256aa8b89b91e1ca2a01a05a727",
+      "bytes": 34938
+    },
+    "assets/documentary/nist-sem-10nm.jpg": {
+      "sha256": "08362690e06140364f11cfe518060f622f65151fa59037824cfff469322f847f",
+      "bytes": 333643
+    },
+    "assets/documentary/0.jpg": {
+      "sha256": "696ea368a6b230bf1bd23697b8f15fd93a284f5019cab20324accc54954de8c5",
+      "bytes": 36698
+    },
+    "assets/documentary/wetbench.jpg": {
+      "sha256": "407e9fde0ea5c31664975d2c7622f8d40f6952bac7a4ddd4958b6d0a6f623125",
+      "bytes": 255687
+    },
+    "assets/documentary/2.jpg": {
+      "sha256": "240a8d211bbc688d692f8549dd90c527af72dd8e9a529a7d6a0d3c0fd033b33a",
+      "bytes": 65770
+    },
+    "assets/documentary/manifest.json": {
+      "sha256": "e7955a17814d08c85dc603453f44570aaa5f36427fac12f0487b0656859b9a37",
+      "bytes": 5738
+    },
+    "assets/documentary/nist-boulder-floor.jpg": {
+      "sha256": "69e05aa93f5ec3402e5dd2fcefda38b749861b5839c01cbe9318f883438fcfcd",
+      "bytes": 53290
+    },
+    "assets/documentary/microscope.jpg": {
+      "sha256": "aba1d3e2e441b16b9de79f923db77a4647dc37a011474d19cec2597da2067e0d",
+      "bytes": 339140
+    },
+    "assets/documentary/nist-defect-2013.jpg": {
+      "sha256": "f8c92202f4daba17d7c1df990c2335d018dff3b7de61ac180c9c286111419eb0",
+      "bytes": 109396
+    },
+    "assets/documentary/nist-boulder-bay.jpg": {
+      "sha256": "81c2c6b2c685f52bc2592f2c7ee3d716e04311b69d82cc25ad9317176ff1ed71",
+      "bytes": 142872
+    },
+    "assets/documentary/nasa-yellow.jpg": {
+      "sha256": "531015bb1d006172b4108a06c46b2ea2218bfd5b4817f18bdf57f3ae289d77ba",
+      "bytes": 231060
+    },
+    "assets/documentary/nist-wafer-cleaner.jpg": {
+      "sha256": "8bcd19c812b778e49c70f449e38a7de7adcf057355fbbf927d254bb6d70a484a",
+      "bytes": 179498
+    },
+    "assets/glb/worker.glb": {
+      "sha256": "243d47b59bbd13d503fe4c7a2721b675a69d71a90373ec5e12efdacb4610b472",
+      "bytes": 1345416
+    },
+    "assets/glb/airlock.glb": {
+      "sha256": "02c53cc9094afbf3da16974e93d9eed1a46d2c5204104438ba0f6eded592a03c",
+      "bytes": 2193520
+    }
+  }
+}

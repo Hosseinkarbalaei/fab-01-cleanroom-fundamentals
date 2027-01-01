@@ -1,0 +1,17 @@
+{
+  "tag": "v0.1.0",
+  "edition": "public",
+  "archives": {
+    "Fab-Start-01-Public-Offline.zip": {
+      "bytes": 12400830,
+      "sha256": "95f38ffd3f0950243f4073cacc068c0bc4e5f91c460a2526adb9e1b12745614a",
+      "url": "https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/download/v0.1.0/Fab-Start-01-Public-Offline.zip"
+    },
+    "Fab-Start-01-Public-Source.zip": {
+      "bytes": 21789891,
+      "sha256": "ddf3c8a3b0a824f26fb63d1dba388937be94241d39ee76b1e4dbde8c362cfc16",
+      "url": "https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/download/v0.1.0/Fab-Start-01-Public-Source.zip"
+    }
+  },
+  "offline_html_sha256": "48b516433abd48867df4ff527cc5c0487236ee4c8ee6fb314ceaf12d6e7e8848"
+}

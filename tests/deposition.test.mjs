@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import test from 'node:test';import {depositionFlux} from '../src/models.mjs';
+const close=(x,y)=>assert.ok(Math.abs(x-y)<=1e-12*Math.max(1,Math.abs(y)),x+' != '+y);
+test('example unit conversions and expected count',()=>{const q=depositionFlux(3500,.2,100,10);close(q.flux,.7);close(q.loading,420);close(q.expected,4.2);close(q.exposureSeconds,600);close(q.areaM2,.01)});
+test('constant flux proportionality across range',()=>{for(let C=500;C<=8000;C+=500)for(let v=.05;v<.81;v+=.05)for(let t=1;t<=30;t++){const q=depositionFlux(C,v,100,t),d=depositionFlux(C,v,100,t*2);close(q.flux,C*v*1e-3);close(q.expected,C*v*1e-3*0.01*t*60);close(d.expected,q.expected*2);close(q.loading*0.01,q.expected)}});
+test('zero and invalid inputs',()=>{close(depositionFlux(0,.2,100,10).expected,0);close(depositionFlux(3500,0,100,10).expected,0);close(depositionFlux(3500,.2,100,0).expected,0);for(const args of [[-1,.2,100,10],[1,NaN,100,10],[1,.2,0,10],[1,.2,100,-10],[Infinity,.2,100,10]])assert.throws(()=>depositionFlux(...args),RangeError)});

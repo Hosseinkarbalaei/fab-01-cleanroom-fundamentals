@@ -1,0 +1,21 @@
+✔ example unit conversions and expected count (1.172503ms)
+✔ constant flux proportionality across range (16.724525ms)
+✔ zero and invalid inputs (0.936126ms)
+✔ ideal HBM-inspired RC time constant and initial values (1.206554ms)
+✔ ideal RC decay after one time constant and energy scaling (0.257687ms)
+✔ invalid RC teaching inputs (0.460183ms)
+✔ published thresholds and unit conversion (1.838366ms)
+✔ well mixed mass balance limits and monotonicity (1.626647ms)
+✔ Poisson and ideal filter (0.222016ms)
+✔ Zero count upper confidence bound and repeatable sampling (0.718628ms)
+✔ Two zone exact conservation if removal/source absent (2.300553ms)
+✔ Two zone convergence to filtered one zone (1.609663ms)
+✔ normalized fan affinity: flow, pressure and power are distinct (0.320078ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 206.854016

@@ -1,0 +1,185 @@
+/* FAB / SILICON STUDIO. Shared editorial identity for the four Fab Start lectures.
+   Offline typography: Noto Kufi Arabic + Noto Sans Arabic; Barlow Condensed for English numerals. */
+:root{--studio-dark:#081521;--studio-navy:#102735;--studio-ivory:#F4F1E8;--studio-copper:#E7A44A;--studio-teal:#37C6B0;--studio-cobalt:#4369F4;font-family:FabSans,Vazirmatn,sans-serif;background:#081521}
+#screen,#screen.special-screen{display:block;position:absolute;--paper:#f4f1e8;--ink:#182f39;--navy:#102735;--accent:#147f7c;--pale:#dbe9de;--line:#97b4ac;--key:#016d6f;--bg:#f4f1e8;background:var(--bg)}
+#screen[data-sec="contamination"]{--accent:#ad512e;--pale:#f3d5bd;--line:#ca987f;--key:#a14421;--bg:#fff2e2}
+#screen[data-sec="engineering"]{--accent:#166c8a;--pale:#d6e7e8;--line:#9cbcc8;--key:#11627e;--bg:#e8eeec}
+#screen[data-sec="operation"]{--accent:#527644;--pale:#e4e8cb;--line:#a6b796;--key:#48723c;--bg:#f1efda}
+#screen[data-sec="final"]{--accent:#177b6a;--pale:#d6ece0;--line:#9ebead;--key:#106b62;--bg:#f3efe2}
+#header{display:none!important}
+#slide,#screen.special-screen #slide{height:100%;width:100%}
+#slide.normal{padding:45px 64px 42px;gap:24px;grid-template-rows:auto minmax(0,1fr);isolation:isolate;background:radial-gradient(ellipse at 85% -20%,var(--pale) 0,transparent 56%),linear-gradient(125deg,var(--bg),var(--paper) 95%)}
+#slide.normal::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.095;background:repeating-linear-gradient(0deg,transparent 0 79px,var(--accent) 79px 80px),repeating-linear-gradient(90deg,transparent 0 79px,var(--accent) 79px 80px);mask-image:linear-gradient(90deg,#000 0,transparent 54%)}
+.slide-titlebar{min-height:105px;gap:18px;position:relative;align-items:center;padding:0 0 15px;border-bottom:3px solid var(--accent)}
+.title-text{flex:1}
+.kicker{color:var(--accent);font:700 24px/1.05 FabDisplay,FabSans,sans-serif;letter-spacing:2.6px;margin:0 0 13px;text-transform:uppercase;text-align:right;direction:ltr}
+.slide-titlebar h1{font-family:AtlasBody,FabSans,sans-serif;font-weight:700;font-size:39px;line-height:1.45;color:var(--navy);letter-spacing:-.8px;margin:0}
+.slide-titlebar .title-text:before{content:"";position:absolute;width:15px;height:34px;background:var(--accent);right:-31px;bottom:11px;clip-path:polygon(0 0,100% 0,100% 70%,0 100%)}
+.studio-id{direction:ltr;display:flex;align-items:center;gap:19px;color:var(--accent);margin-left:5px}
+.studio-id .folio{font:700 86px/.85 FabDisplay;color:var(--accent);opacity:.93;letter-spacing:-3px}
+.studio-id .section-label{max-width:146px;font:700 15px/1.2 FabSans;direction:rtl;text-align:right;line-height:1.6}
+.studio-id small{display:block;font:700 17px/1.2 FabDisplay;letter-spacing:2.2px;margin-bottom:5px}
+.studio-wafer{width:72px;height:72px;opacity:.8}
+.lesson-copy{border:0;gap:0;justify-content:center;overflow:hidden;padding:6px 2px}
+.lesson-copy p{font:400 25px/1.95 FabSans,Vazirmatn,sans-serif;color:#193240;padding:0 0 0 0;margin:0 0 24px;letter-spacing:0;text-align:right;position:relative}
+.lesson-copy p:first-child{font-weight:700;color:#102735}
+.lesson-copy p:not(:first-child){padding-right:18px;border-right:3px solid color-mix(in srgb,var(--accent) 38%,transparent)}
+.lesson-copy .key{font-family:FabSans,Vazirmatn;font-weight:700;color:var(--key)}
+bdi{font-family:FabSans,Vazirmatn,sans-serif}
+.slide-grid{gap:36px;grid-template-columns:minmax(0,5.1fr) minmax(0,8.1fr)}
+.visual-frame{border-radius:5px 36px 5px 24px;border:2px solid var(--line);background:linear-gradient(135deg,#fffdf5,#e4eeea);box-shadow:12px 12px 0 color-mix(in srgb,var(--accent) 14%,transparent);min-height:0;min-width:0}
+.visual-frame .visual-inner{padding:19px;min-height:0}
+.visual-caption{color:#264954;font-family:FabSans;min-height:37px;font-size:15px;background:#f7f8ee;border-color:var(--line);padding:6px 16px}
+.visual-caption .tag{background:var(--pale);border-radius:0;font-weight:700;color:var(--key);padding:5px 10px}
+.viz-svg text{font-family:FabSans,Vazirmatn,Arial,sans-serif}
+.lab-header{font:700 19px/1.35 FabSans}
+.pill{border-radius:4px;font-family:FabSans;line-height:1.45}
+.pill.active{color:#fff;background:var(--accent)}
+/* Five chapter-specific compositional rhythms, not a single split-slide template. */
+#slide.layout-reverse .slide-grid{direction:ltr;grid-template-columns:minmax(0,8.1fr) minmax(0,5.1fr)}
+#slide.layout-reverse .visual-frame{grid-column:1;grid-row:1;direction:rtl;border-radius:36px 5px 24px 5px}
+#slide.layout-reverse .lesson-copy{grid-column:2;grid-row:1;direction:rtl}
+#slide.layout-wide .slide-grid,#slide.wide-feature .slide-grid{display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr);gap:15px}
+#slide.layout-wide .visual-frame,#slide.wide-feature .visual-frame{grid-row:1;grid-column:1;box-shadow:0 8px 0 color-mix(in srgb,var(--accent) 15%,transparent);border-radius:12px}
+#slide.layout-wide .lesson-copy,#slide.wide-feature .lesson-copy{grid-row:2;grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;padding:0;overflow:hidden;direction:rtl}
+#slide.layout-wide .lesson-copy p,#slide.wide-feature .lesson-copy p{font:400 20px/1.75 FabSans;margin:0;padding:8px 16px;background:#ffffffa2;border:0;border-top:4px solid var(--accent);border-radius:0}
+#slide.layout-wide .lesson-copy p:first-child,#slide.wide-feature .lesson-copy p:first-child{font-weight:700}
+#slide.layout-wide .slide-titlebar,#slide.wide-feature .slide-titlebar{min-height:85px;padding-bottom:12px}
+#slide.layout-wide h1,#slide.wide-feature h1{font-size:36px}
+#slide.layout-wide .kicker,#slide.wide-feature .kicker{font-size:21px;margin-bottom:8px}
+#slide.layout-wide .studio-id .folio,#slide.wide-feature .studio-id .folio{font-size:70px}
+#slide.layout-image{background:#081521;color:#fff}
+#slide.layout-image::after{mask-image:none;opacity:.11}
+#slide.layout-image .slide-titlebar{border-color:#37c6b0}
+#slide.layout-image .slide-titlebar h1,#slide.layout-image .kicker,#slide.layout-image .studio-id{color:#f4f1e8}
+#slide.layout-image .title-text:before{background:#37c6b0}
+#slide.layout-image .slide-grid{grid-template-columns:minmax(0,5fr) minmax(0,8.8fr);gap:27px}
+#slide.layout-image .lesson-copy p{color:#eef4e9;border-color:#37c6b0a0}
+#slide.layout-image .lesson-copy .key{color:#80ebd6}
+#slide.layout-image .visual-frame{background:#102735;border-color:#457878;box-shadow:0 0 0 9px #102735}
+#slide.layout-image .visual-frame .visual-inner{padding:0}
+#slide.layout-image .full-photo{border-radius:0}
+#slide.layout-image .full-photo img{object-fit:cover;object-position:center}
+#slide.layout-image .visual-caption{background:#102735;color:#f4f1e8;border-top:1px solid #457878}
+#slide.layout-image .visual-caption .tag{background:#37c6b0;color:#102735}
+#slide.layout-image .photo-grid{background:#102735;gap:5px}
+#slide.layout-image .title-text:before{box-shadow:0 0 18px #37c6b080}
+#slide.layout-dark{background:linear-gradient(135deg,#102735,#081521)}
+#slide.layout-dark .slide-titlebar h1,#slide.layout-dark .kicker,#slide.layout-dark .studio-id{color:#f4f1e8}
+#slide.layout-dark .slide-titlebar{border-color:#e7a44a}
+#slide.layout-dark .lesson-copy p{color:#102735;background:#f4f1e8;border-top-color:#e7a44a}
+#slide.layout-dark:not(.layout-wide) .lesson-copy p{color:#f4f1e8;background:transparent;border-right-color:#e7a44a}
+#slide.layout-dark .lesson-copy .key{color:#ae5419}
+#slide.layout-dark .title-text:before{background:#e7a44a}
+#slide[data-scene="history"] .history-events>div{background:#f0e3ca;border-color:#b7742c;border-radius:4px;animation:yearReveal .62s both;transform-origin:right}
+#slide[data-scene="history"] .history-events>div:nth-child(2){animation-delay:.18s}#slide[data-scene="history"] .history-events>div:nth-child(3){animation-delay:.36s}
+.history-events b{font:700 62px/1 FabDisplay;color:#8b4a24}
+@keyframes yearReveal{from{opacity:0;transform:translateX(30px) scale(.96)}to{opacity:1;transform:none}}
+/* Cover: full bleed image. Actual logo is from authorized private semiconductor cover. */
+#slide.special{padding:0}
+.cover-grid{display:block;background:#081521;direction:rtl}
+.cover-image{position:absolute;inset:0;overflow:hidden}
+.cover-image img{object-position:42% 54%;filter:saturate(.92) contrast(1.12)}
+.cover-image:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(8,21,33,.98) 0%,rgba(8,21,33,.94) 31%,rgba(8,21,33,.72) 51%,rgba(8,21,33,.1) 86%),linear-gradient(0deg,#081521b0,transparent 30%)}
+.cover-panel{position:absolute;inset:0 0 0 35%;padding:47px 78px 55px 12px;background:transparent;display:flex;justify-content:space-between;color:#f4f1e8}
+.cover-panel:before{display:none}
+.cover-panel .uni-lockup{display:flex;align-items:center;gap:17px;padding:0;margin:0}
+.uni-lockup img{background:#f4f1e8;border-radius:12px;object-fit:contain;width:88px;height:88px;padding:7px}
+.uni-lockup b{font:700 22px/1.55 AtlasBody;display:block}.uni-lockup small{display:block;font:400 18px/1.8 FabSans;color:#afc8c4}
+.cover-panel .eyebrow{direction:ltr;text-align:right;font:700 31px/1 FabDisplay;color:#37c6b0;letter-spacing:6px;margin-top:0}
+.cover-panel h1{font:700 68px/1.57 AtlasBody;letter-spacing:-2.2px;margin:18px 0 5px;color:#f4f1e8}
+.cover-panel h1 em{color:#E7A44A;font-style:normal}
+.cover-panel .subtitle{font:700 35px/1.1 FabDisplay;letter-spacing:3px;color:#37c6b0;text-transform:uppercase}
+.cover-panel .strip{background:linear-gradient(90deg,transparent,#37c6b0);height:2px;margin:16px 0}
+.cover-panel .credit{font:400 23px/2 FabSans;color:#eaf3ec}
+.cover-panel .credit small{font:400 18px/1.8 FabSans;color:#afc8c4}
+.cover-image .photo-credit{z-index:2;background:#081521aa;color:#f4f1e8;bottom:33px;left:42px;font-size:14px}
+.cover-stamp{position:absolute;bottom:45px;left:60px;z-index:1;font:700 120px/1 FabDisplay;letter-spacing:-4px;color:#f4f1e85c;direction:ltr;pointer-events:none}
+.bism-page{background:radial-gradient(ellipse at 50% 42%,#243f42 0,#102735 37%,#081521 75%);isolation:isolate;overflow:hidden}
+.bism-page::before,.bism-page::after{width:600px;height:600px;border:1px solid #e7a44a66;transform:rotate(45deg);border-radius:50px}
+.bism-page::after{width:510px;height:510px;border:1px solid #37c6b05e}
+.bism-art{width:min(1120px,82%);height:auto;filter:drop-shadow(0 8px 38px #0007);z-index:3}
+.bism-art svg{width:100%;height:auto}
+.bism-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.bism-orbit svg{width:99%;height:99%;opacity:.75}
+.bism-label{position:absolute;bottom:76px;left:0;right:0;text-align:center;color:#e7a44a;font:700 25px/1 FabDisplay;letter-spacing:8px;direction:ltr}
+.bism-label:after{content:"";display:block;margin:22px auto 0;width:92px;height:3px;background:#37c6b0}
+.bism-fallback{font-family:AtlasBody;color:#e7a44a;font-size:76px}
+@keyframes studioGlow{50%{opacity:.7}}.bism-orbit .slow-glow{animation:studioGlow 4s ease-in-out infinite}
+#footer{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;height:58px;background:#071521ec;border:1px solid #4d8886;border-radius:14px;padding:7px 14px;gap:26px;box-shadow:0 10px 32px #0007;color:#fff;z-index:10;transition:opacity .24s,transform .24s}
+#footer.idle{opacity:0;transform:translate(-50%,15px);pointer-events:none}#footer:focus-within{transform:translateX(-50%)}
+#footer #progress{height:2px;border-radius:10px;background:#37c6b0;top:-1px;right:8px;max-width:calc(100% - 16px)}
+.footbtn{font:700 16px/1.3 FabSans;border:0;background:transparent;border-radius:7px;color:#e4f3ed;padding:9px 10px}
+.footbtn:hover{background:#ffffff17}.footbtn.primary{background:#37c6b0;color:#081521}
+.slide-num{font:700 24px/1 FabDisplay;color:#e7a44a}
+#modal{z-index:20}.modal-panel{background:#f4f1e8}.modal-head h2{font-family:AtlasBody}
+#slide[data-scene="room-game"]{padding-top:24px;gap:12px}
+#slide[data-scene="room-game"] .slide-grid{grid-template:minmax(0,1fr) auto / 1fr;gap:12px}
+#slide[data-scene="room-game"] .lesson-copy{grid-template-columns:1fr 1fr}
+#slide[data-scene="room-game"] .lesson-copy p{font-size:19px;line-height:1.65}
+.game-wrap .game-hud,.game-wrap .game-map,.game-wrap .game-move,.game-wrap .game-tools button,.game-wrap .game-reset{background:#081521df;border-color:#37c6b066;border-radius:7px}
+.game-hud{width:272px}.game-eyebrow{font-family:FabDisplay;font-size:16px;letter-spacing:2px;color:#37c6b0}
+.game-hud strong{font-family:AtlasBody;font-size:19px}
+.game-zoom{font-weight:700}.game-tools{top:206px}
+.game-tools button[aria-pressed=true]{background:#37c6b0;color:#081521}
+.game-progress{color:#e7a44a;font-size:16px}
+.game-inspect{width:410px;background:#f4f1e8fa;border:2px solid #37c6b0;border-radius:6px}
+.game-inspect header{background:#102735}
+.mission-card{padding:10px;background:#e5f0e8;border:1px solid #9abbad;margin:10px 0}
+.mission-card h4{font:700 16px/1.6 AtlasBody;margin:0 0 6px}
+.mission-card button{display:block;width:100%;padding:8px;text-align:right;border:1px solid #9abbad;background:#fff;margin:4px 0;border-radius:4px;font-size:14px;line-height:1.5}
+.mission-card button.correct{background:#c6ebd7;color:#155e40}.mission-card button.wrong{background:#f9dfcc;color:#8b3b1c}
+.mission-card output{display:block;font-size:14px;line-height:1.6;color:#235143;margin-top:6px}
+.game-mission-done{color:#9ef3c6}
+#slide.game-zoomed{padding:0!important}
+#slide.game-zoomed .slide-titlebar,#slide.game-zoomed .lesson-copy,#slide.game-zoomed .visual-caption{display:none!important}
+#slide.game-zoomed .slide-grid{grid-template:minmax(0,1fr) / 1fr!important;position:absolute;inset:0}
+#slide.game-zoomed .visual-frame{border:0;border-radius:0;box-shadow:none}
+.room-evidence{position:absolute;z-index:4;left:18px;top:18px;bottom:18px;width:36%;border-radius:10px;background:#081521e8;color:#fff;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px #10273590}
+.room-evidence[hidden]{display:none}.room-evidence img{object-fit:contain;width:100%;min-height:0;flex:1;background:#102735}.room-evidence small{font-size:14px;color:#f4f1e8;text-align:center;line-height:1.6}
+.room-evidence button{font-size:15px;padding:7px;color:#081521;background:#37c6b0;border:0;border-radius:5px}
+.room-controls .room-tools .room-photo{width:auto;padding:0 9px;font-size:14px}
+.sampling-head{font-size:19px;display:flex;flex-direction:column;gap:3px;text-align:center}.sampling-head small{font-size:14px;color:#4b6977}.sampling-lab{display:flex;flex-direction:column;min-height:0;flex:1}.sampling-lab #sample-bars{flex:1;min-height:0;display:flex}.sampling-lab #sample-bars svg{width:100%;height:100%;min-height:0}
+.model-key{font-size:14px;color:#2b4854}.model-key i{display:inline-block;width:12px;height:12px;background:#087f91;border-radius:50%}.model-key i:nth-child(2){background:#7e6ab1}
+@media(prefers-reduced-motion:reduce){.history-events>div{animation:none!important}}
+
+/* A genuine mirrored editorial grid: drawing sits on the right on alternate slides. */
+#slide.layout-reverse .slide-grid{direction:rtl;grid-template-columns:minmax(0,8.1fr) minmax(0,5.1fr)}
+#slide.layout-reverse .visual-frame{grid-column:1;grid-row:1}
+#slide.layout-reverse .lesson-copy{grid-column:2;grid-row:1}
+#slide.layout-dark .studio-id .folio{color:#e7a44a}
+#slide.layout-image .studio-id .folio{color:#37c6b0}
+/* Group controls in a single safe horizontal toolbar rather than overlapping movement. */
+.game-tools{left:50%;top:16px;transform:translateX(-50%);display:flex;flex-direction:row;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;width:calc(100% - 520px);pointer-events:none}
+.game-tools button{font-size:14px;padding:8px 10px;white-space:nowrap;pointer-events:auto}
+.game-move{bottom:16px;left:16px;z-index:4}
+.game-hint{font-size:14px;bottom:10px}
+.game-inspect{width:410px}
+.game-wrap .game-map{width:178px}
+.game-wrap .game-hud{width:267px}
+.game-zoomed .game-tools{max-width:900px}
+.studio-viz{width:100%;height:100%;max-width:100%;max-height:100%;min-width:0}
+.visual-inner:has(> .studio-viz){padding:5px 9px}
+#slide[data-scene="contaminants"] .visual-frame,#slide[data-scene="standards"] .visual-frame,#slide[data-scene="states"] .visual-frame,#slide[data-scene="monitor"] .visual-frame,#slide[data-scene="operation"] .visual-frame,#slide[data-scene="responsibility"] .visual-frame,#slide[data-scene="summary"] .visual-frame{border-radius:10px;background:#102735;border:1px solid #557f7f}
+.room-stage{position:absolute;inset:0;min-height:0;overflow:hidden}
+.room-wrap.has-evidence .room-stage{left:29.5%}
+.room-wrap.has-evidence .room-evidence{left:0;top:0;bottom:0;width:29%;border-radius:0;border-left:0;box-shadow:none;background:#102735;padding:9px;gap:7px}
+.room-wrap.has-evidence .room-evidence img{object-fit:contain}
+.room-wrap.has-evidence .room-evidence small{font:400 13px/1.6 FabSans}
+.room-wrap.has-evidence .room-evidence button{font-size:14px}
+.room-wrap.has-evidence .walk-tools{left:31%}
+.studio-evidence-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:13px;height:100%;min-height:0;direction:ltr}
+.studio-evidence-grid>div{display:flex;min-height:0}
+.studio-evidence-grid figure{min-height:0;margin:0;position:relative;overflow:hidden;background:#102735;border-radius:8px;display:flex;flex-direction:column}
+.studio-evidence-grid figure img{height:100%;width:100%;min-height:0;object-fit:contain}
+.studio-evidence-grid figcaption{font-size:14px;color:#f4f1e8;padding:7px 8px;direction:rtl;text-align:center;line-height:1.5}
+.fullscreen-tip{position:absolute;z-index:21;bottom:86px;left:50%;transform:translateX(-50%);max-width:75%;padding:12px 20px;color:#f4f1e8;background:#102735f5;border:1px solid #37c6b0;border-radius:8px;font:700 18px/1.7 FabSans;text-align:center;box-shadow:0 8px 20px #0006}
+
+/* Navigation floats over the background margin without blocking actual copy.
+   No reserved top/bottom strip. At idle it fades and releases pointer events. */
+#slide.normal{padding-bottom:54px}
+#footer{height:44px;bottom:4px;padding:4px 11px;gap:20px;border-radius:10px}
+#footer .footbtn{font-size:14.5px;padding:5px 8px}
+#footer .slide-num{font-size:22px;min-width:75px}
+#footer .nav-group{gap:6px}
+#screen:has(#footer:not(.idle)) #slide.game-zoomed .game-hint{opacity:0}

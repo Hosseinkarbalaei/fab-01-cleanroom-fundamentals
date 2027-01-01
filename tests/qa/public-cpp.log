@@ -1,0 +1,13 @@
+5 independent C++ reference self-tests passed.
+{
+  "cppSelfTests": 5,
+  "scalarCases": 108,
+  "scalarComparisons": 540,
+  "twoZoneCases": 96,
+  "twoZoneFinalConcentrationComparisons": 192,
+  "energyComparisons": 96,
+  "maxScalarRelativeError": 1.2343391571882076e-16,
+  "maxTwoZoneRelativeError": 0.000021272628001559503,
+  "maxEnergyRelativeError": 1.4432899320127035e-15,
+  "passed": true
+}

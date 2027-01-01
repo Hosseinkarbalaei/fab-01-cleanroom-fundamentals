@@ -1,0 +1,10 @@
+.hbm-time-control{display:flex;align-items:center;gap:8px;direction:rtl;padding:0 5px}
+.hbm-time{flex:1;min-width:40px;accent-color:#175e82}
+.hbm-time-value{flex:0 0 67px;font-size:clamp(10px,1vw,16px);font-weight:650;color:#21465c;white-space:nowrap}
+.hbm-lab .research-caption{border-inline-start-color:#7c4fb2}
+.hbm-lab .research-control.active{background:#674699!important;border-color:#674699!important}
+@media(max-height:480px){.hbm-time-control{gap:4px;padding:0}.hbm-time-value{font-size:9px;flex-basis:43px}}
+/* Constrain the SVG to its measured flex stage; prevent its text from
+   extending under the voltage/time controls when display scaling is high. */
+.hbm-stage{position:relative;display:block!important;flex:1 1 0!important;min-height:0!important;overflow:hidden}
+.hbm-stage svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;overflow:hidden!important}
