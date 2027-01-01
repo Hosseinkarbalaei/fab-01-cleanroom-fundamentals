@@ -2,6 +2,13 @@
 
 # Fab Start 01 | Cleanroom Fundamentals
 
+![Original conceptual project cover](docs/media/project-poster.svg)
+
+*Original conceptual cover; actual application screenshots appear below.*
+
+[![Scientific checks](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/actions/workflows/ci.yml)
+
+
 An interactive Persian educational experience about semiconductor cleanroom
 engineering, with English technical terminology. **52 slides • 65 references •
 seven virtual-fab missions • two original silent motion films.**

@@ -1,6 +1,13 @@
 [English](README.md) · [فارسی](README.fa.md)
 
 # آشنایی با محیط کلین‌روم | Fab Start 01
+
+![پوستر مفهومی اختصاصی پروژه](docs/media/project-poster.svg)
+
+*پوستر مفهومی اصیل؛ تصویر واقعی شبیه‌سازی در بخش پیش‌نمایش‌هاست.*
+
+[![Scientific checks](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/actions/workflows/ci.yml)
+
 ارائهٔ آموزشی تعاملی فارسی دربارهٔ محیط کنترل‌شده در ساخت افزاره‌های
 نیمه‌رسانا: ۵۲ اسلاید، ۶۵ منبع، هفت مأموریت آزمایشگاه مجازی و دو فیلم کوتاه
 آموزشی مستقل.
