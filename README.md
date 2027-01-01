@@ -14,8 +14,8 @@ engineering, with English technical terminology. **52 slides • 65 references �
 seven virtual-fab missions • two original silent motion films.**
 
 ## Download
-- [Ready-to-run release](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/tag/v0.1.0): extract `Fab-Start-01-Public-Offline.zip` and open `index.html` in Chrome or Edge.
-- [Complete source](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/tag/v0.1.0): `Fab-Start-01-Public-Source.zip` contains editable source and authorized assets. No sign-in required for public releases.
+- [Ready-to-run release](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/tag/v0.1.1): extract `Fab-Start-01-Public-Offline-v0.1.1.zip` and open `index.html` in Chrome or Edge.
+- [Complete source](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/tag/v0.1.1): `Fab-Start-01-Public-Source-v0.1.1.zip` contains editable source and authorized assets. No sign-in required for public releases.
 
 No runtime internet connection is needed. Source links optionally open online.
 Use Space/PageDown for next slide and F for fullscreen. Focused interactive
@@ -77,8 +77,8 @@ are included).
 
 | Verified package | Bytes | SHA-256 |
 |---|---:|---|
-| [Offline viewer + speaker PDF](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/download/v0.1.0/Fab-Start-01-Public-Offline.zip) | 12,400,830 | `95f38ffd3f0950243f4073cacc068c0bc4e5f91c460a2526adb9e1b12745614a` |
-| [Complete source + assets](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/download/v0.1.0/Fab-Start-01-Public-Source.zip) | 21,789,891 | `ddf3c8a3b0a824f26fb63d1dba388937be94241d39ee76b1e4dbde8c362cfc16` |
+| [Offline viewer + speaker PDF](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/download/v0.1.1/Fab-Start-01-Public-Offline-v0.1.1.zip) | 12,400,830 | `95f38ffd3f0950243f4073cacc068c0bc4e5f91c460a2526adb9e1b12745614a` |
+| [Complete source + assets](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/download/v0.1.1/Fab-Start-01-Public-Source-v0.1.1.zip) | 21,789,891 | `ddf3c8a3b0a824f26fb63d1dba388937be94241d39ee76b1e4dbde8c362cfc16` |
 
 Direct links are intended for tag v0.1.0. Independently verify downloaded ZIPs
 with `python scripts/verify_release.py path/to/ZIP` before extracting.
@@ -99,3 +99,7 @@ The CI workflow runs the model checks directly from the lightweight Git tree,
 without downloading media. Browser evidence is from the complete release
 archive, not the launcher. No physical Windows or Android GPU performance
 claim is made.
+
+
+## v0.1.1 presenter polish
+Preserves all 52 slides and seven missions; reduced redundant labels and controls, improved figure fit and RTL narrative, and automatic airflow animation. The public v0.1.0 release remains unchanged.

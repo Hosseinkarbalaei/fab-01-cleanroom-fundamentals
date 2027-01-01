@@ -289,3 +289,13 @@
 #slide.game-zoomed[data-scene="room-game"] .slide-grid .visual-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #slide.game-zoomed[data-scene="room-game"] .visual-inner{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
 #slide.game-zoomed[data-scene="room-game"] .game-wrap{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important}
+
+/* Focused presentation polish (accepted Atlas design retained).
+   Narrative is RTL and justified; on-slide visual captions contain only required credits. */
+#slide .lesson-copy p,#slide:not(.atlas-wide) .lesson-copy p,#slide:not(.atlas-wide) .lesson-copy p:first-child,#slide:not(.atlas-wide) .lesson-copy p:not(:first-child){text-align:justify;text-align-last:right;direction:rtl}
+#slide:not([data-scene="room-game"]) .visual-frame{border-color:transparent;box-shadow:none}
+#slide:not([data-scene="room-game"]) .visual-frame .visual-inner:not(.three){padding:7px}
+#slide .visual-caption.concise-credit{min-height:23px;padding:3px 8px;font-size:14px;line-height:1.3;justify-content:flex-start;background:transparent;border-top:0}
+#slide .visual-caption.concise-credit>span{flex:initial}
+#slide[data-scene="room-game"] .visual-caption.concise-credit{min-height:34px;padding:5px 12px;color:var(--review-muted);background:#f8fbfcf0}
+.related-visual-context{flex:none;font:500 16px/1.45 AtlasBody,FabSans,sans-serif;margin:0;padding:5px 8px;color:#315866;border-right:3px solid var(--accent);background:#f2f8f7;border-radius:5px;text-align:right}

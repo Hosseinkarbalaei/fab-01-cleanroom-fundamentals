@@ -1,3 +1,6 @@
+# Public edition v0.1.1 (candidate)
+A focused presenter polish, preserving all 52 instructional routes, 65 source records, existing seven-mission virtual fab, images, films and model data. Removed repetitive generic figure captions, tags and slide-wide zoom buttons; compact direct attribution stays visible, fuller context moved to related-source panel. RTL narrative justified. Airflow arrows animate automatically using global motion/reduced-motion control. Optional Z focus/Escape remains; parameter controls and game are untouched. This is a new immutable release candidate, not a rewrite of v0.1.0.
+
 # Public edition v0.1.0
 This independently distributable edition preserves all 52 teaching routes, 65
 scientific source records, seven virtual-fab missions, original numerical and

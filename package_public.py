@@ -4,7 +4,7 @@ from zipfile import ZipFile,ZIP_DEFLATED,ZipInfo
 import hashlib,json
 r=Path(__file__).resolve().parent
 def sha(data):return hashlib.sha256(data).hexdigest()
-deny={'node_modules','__pycache__','.git','app.bundle.js','embedded.js','speaker-measure.html','speaker-print.html','Fab-Start-01-Cleanroom.html','cleanroom_reference','package_safe.py'}
+deny={'node_modules','__pycache__','.git','app.bundle.js','embedded.js','speaker-measure.html','speaker-print.html','Fab-Start-01-Cleanroom.html','cleanroom_reference','package_safe.py','MANIFEST.json'}
 def pack(name,files):
  out=r.parent/name
  entries={p.relative_to(r).as_posix():{'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in files}
@@ -20,5 +20,5 @@ def pack(name,files):
  print(name,out.stat().st_size,sha(out.read_bytes()),len(entries)+1)
 ready=['index.html','Fab-Start-01-Speaker-Script.pdf','README.md','README.fa.md','LICENSE','LICENSE-SCOPE.md','docs/ASSET-LICENSES.md','docs/RELEASE-NOTES.md','assets/documentary/manifest.json','docs/media/virtual-fab.jpg','docs/media/particle-deposition-model.jpg']
 files=[p for p in r.rglob('*') if p.is_file() and not any(x in deny for x in p.relative_to(r).parts)]
-pack('Fab-Start-01-Public-Offline.zip',[r/x for x in ready])
-pack('Fab-Start-01-Public-Source.zip',files)
+pack('Fab-Start-01-Public-Offline-v0.1.1.zip',[r/x for x in ready])
+pack('Fab-Start-01-Public-Source-v0.1.1.zip',files)

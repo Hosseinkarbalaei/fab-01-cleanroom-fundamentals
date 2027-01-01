@@ -13,8 +13,8 @@
 آموزشی مستقل.
 
 ## دانلود و اجرا
-از [نسخهٔ منتشرشده](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/tag/v0.1.0) فایل
-`Fab-Start-01-Public-Offline.zip` را دانلود، از حالت فشرده خارج و
+از [نسخهٔ منتشرشده](https://github.com/Hosseinkarbalaei/fab-01-cleanroom-fundamentals/releases/tag/v0.1.1) فایل
+`Fab-Start-01-Public-Offline-v0.1.1.zip` را دانلود، از حالت فشرده خارج و
 `index.html` را با Chrome یا Edge باز کنید. به اینترنت یا حساب گیت‌هاب نیاز
 ندارید؛ تنها پیوندهای منابع برای مشاهدهٔ بیرونی از اینترنت استفاده می‌کنند.
 متن سخنران به‌صورت PDF جدا همراه ارائه است. با Space یا PageDown به اسلاید
@@ -30,3 +30,7 @@
 تهیه: [Hosseinkarbalaei](https://github.com/Hosseinkarbalaei).
 
 فایل index.html در مخزن فقط صفحهٔ راهنمای دانلود است. سورس ZIP خودکار گیت‌هاب همهٔ رسانه‌ها را ندارد؛ فایل کامل سورس از Releases قابل دریافت است. هویت بسته‌ها و SHA-256 در [راهنمای انگلیسی](README.md) ثبت شده است.
+
+
+## ویرایش ۰٫۱٫۱
+هر ۵۲ اسلاید و هفت مأموریت حفظ شده‌اند؛ خوانایی و تناسب شکل‌ها بهتر شده، کنترل‌های تکراری حذف شده و حرکت فلش هوا خودکار است. نسخهٔ قبلی محفوظ است.
